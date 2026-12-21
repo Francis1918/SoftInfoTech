@@ -1,0 +1,31 @@
+.product-view .purchase-faq{margin:clamp(18px,3vw,30px) 0 0;padding:clamp(15px,2.3vw,25px);background:color-mix(in srgb,var(--card) 55%,var(--bg));border:1px solid var(--line);border-radius:16px;color:var(--ink)}
+.product-view .purchase-faq h2{font-size:1.22rem;letter-spacing:-.02em;line-height:1.3;margin:0 0 12px}
+.purchase-faq dl,.purchase-faq dd{margin:0}
+.purchase-faq dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.purchase-faq dl>div{min-width:0;padding-inline:clamp(11px,2vw,23px)}
+.purchase-faq dl>div:first-child{padding-inline-start:0}
+.purchase-faq dl>div:last-child{padding-inline-end:0}
+.purchase-faq dl>div+div{border-inline-start:1px solid var(--line)}
+.purchase-faq dt{font-weight:700;line-height:1.35}
+.purchase-faq dd{margin-top:4px;line-height:1.45}
+@media(max-width:760px){
+ .purchase-faq dl{grid-template-columns:1fr}
+ .purchase-faq dl>div{padding-inline:0}
+ .purchase-faq dl>div+div{border-inline-start:0;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+}
+
+.product-view .layout-receipt{row-gap:14px;grid-template-rows:auto auto}
+.layout-receipt>.license-side{grid-area:guide;display:grid;min-width:0;gap:12px;align-self:start}
+.layout-receipt .license-side .deliverables{margin:0;padding:12px 16px}
+.layout-receipt .license-side .deliverables li+li{margin-top:2px}
+.layout-receipt .license-side .activation-guide{margin:0;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--card) 66%,transparent)}
+.product-view .layout-receipt+.purchase-faq{margin-top:14px}
+@media(max-width:760px){.product-view .layout-receipt{grid-template-rows:auto auto auto;row-gap:14px}}
+
+.product-view .purchase-faq-compact{margin:13px 0 0;padding:12px 14px}
+.product-view .purchase-faq-compact h2{font-size:1.08rem;margin:0 0 8px}
+.purchase-faq-compact dl{display:block}
+.purchase-faq-compact dl>div{display:grid;grid-template-columns:minmax(105px,0.35fr) minmax(0,1fr);gap:3px 9px;padding:4px 0;font-size:.91rem}
+.purchase-faq-compact dl>div+div{border-inline-start:0;border-top:1px solid var(--line);margin-top:2px;padding-top:6px}
+.purchase-faq-compact dd{margin:0;line-height:1.35}
+@media(max-width:400px){.purchase-faq-compact dl>div{grid-template-columns:1fr}}

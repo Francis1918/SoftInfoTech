@@ -1,0 +1,18 @@
+.global-header{position:relative;z-index:10;flex-wrap:nowrap;gap:clamp(12px,2vw,25px)}
+.global-header nav[aria-label="Principal"]{margin-inline-start:auto;flex-shrink:0}
+.header-finder{position:relative;flex:0 1 270px;min-width:165px;margin:0;max-width:100%}
+.header-find-line{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:2px 5px 2px 14px;min-height:42px}
+.header-find-line:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.header-finder input{min-width:0;flex:1;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;padding:7px 0;outline:0}
+.header-finder input::placeholder{color:var(--ink);opacity:.72}
+.header-finder button{border:0;border-radius:50%;color:var(--ink);background:transparent;display:grid;place-items:center;padding:8px;cursor:pointer}
+.header-finder svg{width:22px;height:22px}
+.header-finder .searchResults{position:absolute;z-index:20;top:calc(100% + 7px);right:0;width:min(380px,calc(100vw - 30px));max-height:min(58vh,430px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:9px 10px;box-shadow:0 14px 35px #0003}
+.header-finder .searchResults[hidden],.header-finder .searchEmpty[hidden]{display:none}
+.header-finder .searchResults ul{list-style:none;padding:0;margin:0}
+.header-finder .searchResults a{display:block;padding:9px 10px;line-height:1.35;border-radius:8px;color:var(--ink)}
+.header-finder .searchResults a:hover,.header-finder .searchResults a:focus-visible{background:var(--card)}
+.header-finder .searchResults small{display:block;margin-top:3px;opacity:.8}
+.header-finder .searchSummary,.header-finder .searchEmpty{margin:4px 10px 8px;font-size:.9rem;color:var(--ink)}
+@media(max-width:820px){.global-header{flex-wrap:wrap;gap:10px}.header-finder{flex:1 1 100%;min-width:0}.header-finder .searchResults{left:0;right:0;width:auto}}
+@media(max-width:440px){.global-header nav[aria-label="Principal"]{flex:1 1 100%;justify-content:space-between;margin-inline-start:0}}

@@ -1,0 +1,61 @@
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const key = 'softinfotech-theme-mode';
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const names = { system: 'Según el sistema', light: 'Claro', dark: 'Oscuro' };
+  const normalize = value => value === 'light' || value === 'dark' ? value : 'system';
+  let mode = 'system', picker, summary, icon, buttons = [];
+  function load() {
+    for (const name of ['localStorage','sessionStorage']) {
+      try { const value = window[name].getItem(key); if (value !== null) return normalize(value); } catch {}
+    }
+    return 'system';
+  }
+  function save() {
+    for (const name of ['localStorage','sessionStorage']) {
+      try { window[name].setItem(key, mode); return; } catch {}
+    }
+  }
+  function render() {
+    const resolved = mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
+    root.dataset.theme = resolved;
+    root.dataset.themeMode = mode;
+    if (!picker) return;
+    icon.textContent = resolved === 'dark' ? '☾' : '☀';
+    summary.setAttribute('aria-label', 'Tema: ' + names[mode]);
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === mode)));
+  }
+  mode = load();
+  render();
+  if (system.addEventListener) system.addEventListener('change', render);
+  else if (system.addListener) system.addListener(render);
+  window.addEventListener('storage', event => { if (event.key === key) { mode = load(); render(); } });
+  function init() {
+    picker = document.querySelector('.theme-picker');
+    if (!picker) return;
+    summary = picker.querySelector('summary');
+    icon = picker.querySelector('[data-theme-icon]');
+    buttons = Array.from(picker.querySelectorAll('[data-theme-choice]'));
+    buttons.forEach(button => button.addEventListener('click', () => {
+      mode = normalize(button.dataset.themeChoice);
+      save();
+      render();
+      picker.open = false;
+      summary.focus();
+    }));
+    picker.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && picker.open) {
+        event.preventDefault();
+        picker.open = false;
+        summary.focus();
+      }
+    });
+    document.addEventListener('pointerdown', event => {
+      if (picker.open && !picker.contains(event.target)) picker.open = false;
+    });
+    render();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();

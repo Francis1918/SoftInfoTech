@@ -1,0 +1,8 @@
+.global-header .theme-picker{position:relative;flex:none;z-index:25}
+.theme-picker summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:var(--card);color:var(--ink);white-space:nowrap;font-size:.94rem}
+.theme-picker summary::-webkit-details-marker{display:none}
+.theme-picker summary:hover,.theme-picker button:hover{background:color-mix(in srgb,var(--ink) 9%,var(--card))}
+.theme-picker summary:focus-visible,.theme-picker button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.theme-picker .theme-choices{position:absolute;top:calc(100% + 7px);right:0;min-width:175px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 9px 22px #0003}
+.theme-choices button{display:block;text-align:left;width:100%;min-height:40px;padding:7px 10px;border:0;border-radius:7px;background:transparent;color:var(--ink);cursor:pointer;font-size:.94rem;white-space:nowrap}
+.theme-choices button[aria-pressed=true]{background:var(--card);font-weight:700}
