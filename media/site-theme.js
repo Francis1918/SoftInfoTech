@@ -5,7 +5,7 @@
   const system = window.matchMedia('(prefers-color-scheme: dark)');
   const names = { system: 'Según el sistema', light: 'Claro', dark: 'Oscuro' };
   const normalize = value => value === 'light' || value === 'dark' ? value : 'system';
-  let mode = 'system', picker, summary, icon, buttons = [];
+  let mode = 'system', picker, summary, buttons = [];
   function load() {
     for (const name of ['localStorage','sessionStorage']) {
       try { const value = window[name].getItem(key); if (value !== null) return normalize(value); } catch {}
@@ -22,7 +22,6 @@
     root.dataset.theme = resolved;
     root.dataset.themeMode = mode;
     if (!picker) return;
-    icon.textContent = resolved === 'dark' ? '☾' : '☀';
     summary.setAttribute('aria-label', 'Tema: ' + names[mode]);
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === mode)));
   }
@@ -35,14 +34,17 @@
     picker = document.querySelector('.theme-picker');
     if (!picker) return;
     summary = picker.querySelector('summary');
-    icon = picker.querySelector('[data-theme-icon]');
     buttons = Array.from(picker.querySelectorAll('[data-theme-choice]'));
     buttons.forEach(button => button.addEventListener('click', () => {
       mode = normalize(button.dataset.themeChoice);
       save();
-      render();
       picker.open = false;
       summary.focus();
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.startViewTransition(render);
+      } else {
+        render();
+      }
     }));
     picker.addEventListener('keydown', event => {
       if (event.key === 'Escape' && picker.open) {
@@ -51,9 +53,38 @@
         summary.focus();
       }
     });
-    document.addEventListener('pointerdown', event => {
-      if (picker.open && !picker.contains(event.target)) picker.open = false;
+    const toggles = document.querySelectorAll('.mobile-trigger');
+    const closePanels = () => toggles.forEach(button => button.setAttribute('aria-expanded', 'false'));
+    toggles.forEach(button => {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      button.addEventListener('click', () => {
+        const opening = button.getAttribute('aria-expanded') !== 'true';
+        closePanels();
+        if (opening) {
+          picker.open = false;
+          button.setAttribute('aria-expanded', 'true');
+          panel.querySelector('input, a')?.focus();
+        }
+      });
+      panel.addEventListener('click', event => {
+        if (event.target.closest('a')) closePanels();
+      });
+      panel.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          closePanels();
+          button.focus();
+        }
+      });
     });
+    picker.addEventListener('toggle', () => { if (picker.open) closePanels(); });
+    const header = picker.closest('header');
+    function dismiss(event) {
+      if (!header.contains(event.target)) closePanels();
+      if (!picker.contains(event.target)) picker.open = false;
+    }
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    window.matchMedia('(max-width: 820px)').addEventListener('change', closePanels);
     render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

@@ -1,18 +1,20 @@
-.deliverables{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,23px);background:color-mix(in srgb,var(--card) 91%,var(--product-hue,#439283));margin:20px 0;color:var(--ink);line-height:1.55}
-.detail .deliverables h2{font-size:1.15rem;line-height:1.3;letter-spacing:-.015em;margin:0 0 8px}
-.deliverables ul,.deliverables ol{padding-inline-start:1.25em;margin:8px 0 0}
-.deliverables li+li{margin-top:5px}
-.deliverables p{margin:0}
-.deliverables p+ p,.deliverables ul+p{margin-top:10px}
-.review-price{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 16px;margin:16px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.review-price strong{white-space:nowrap}
-.review-steps{grid-column:1/-1;margin-top:0}
-.review-steps p{margin-top:10px}
-.deliverables .review-no-ai{font-size:clamp(1.18rem,2.5vw,1.45rem);line-height:1.3;margin-top:14px;color:var(--ink)}
-.review-price-explainer{margin:-5px 0 16px;font-size:1rem;line-height:1.5;font-weight:600}
-.product-view .detail .review-label{font-size:clamp(1.16rem,2.35vw,1.6rem);font-weight:750;line-height:1.2;opacity:1;letter-spacing:-.025em;margin-bottom:8px}
-.detail .review-deliverables h2{font-size:clamp(1.4rem,2.2vw,1.72rem);margin-bottom:12px}
-.review-deliverables li>strong{font-size:1.06em}
-.review-help{border:1px solid #3f847f;border-inline-start:3px solid #3f847f;border-radius:12px;padding:11px 13px;background:#e4f2ee;color:#113d39}
-[data-theme=dark] .review-help{border-color:#66aaa0;background:#183731;color:#e2f6ef}
-.review-help{margin:16px 0}.review-help p{margin:4px 0 0;line-height:1.5}
+.deliverables ul, .deliverables ol, .activation-guide ol { padding-inline-start: 1.3em }
+.deliverables li, .activation-guide li { padding-inline-start: .28em }
+.deliverables li + li, .activation-guide li + li { margin-top: 9px }
+.deliverables li::marker, .activation-guide li::marker { color: var(--accent); font-weight: 700 }
+.review-steps p, .review-no-ai { margin-top: 14px }
+.review-deliverables { font-size: .95rem; margin-bottom: 18px; color: var(--muted) }
+.review-deliverables strong { color: var(--ink) }
+.review-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 650;
+  border-radius: 12px;
+  background: var(--soft);
+  padding: 14px 16px;
+}
+.review-price strong { font-size: 1.35rem; letter-spacing: -.025em; white-space: nowrap }
+.review-price-explainer { margin: 8px 0; font-size: .89rem; color: var(--muted) }

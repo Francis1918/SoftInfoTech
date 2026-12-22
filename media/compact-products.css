@@ -1,97 +1,61 @@
-.product-view .compact-detail:not(.spacing-reference){column-gap:clamp(20px,3.8vw,48px);row-gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.product-view .compact-detail:not(.spacing-reference)>.feature img{width:100%;height:clamp(250px,32vw,420px);max-height:100%;object-fit:contain}
-.product-view .compact-detail:not(.spacing-reference) h1{font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.05;margin-bottom:11px}
-.product-view .compact-detail .price-no-fees{margin:7px 0 8px}
-.product-view .compact-detail .trust-note{margin:12px 0 11px;padding:10px 12px}
-.product-view .compact-detail .note{margin:8px 0 0;line-height:1.4}
-.product-view .compact-detail .purchase-faq-compact{margin-top:10px}
-.product-view .compact-detail .edition-choices{gap:7px;margin:13px 0 8px}
-.product-view .compact-detail .edition-choices .choice{min-height:62px;padding-block:9px}
-.product-view .compact-detail .compare-editions{padding:8px 12px}
-.product-view .compact-detail .license-side{gap:10px}
-.product-view .compact-detail .license-side .deliverables,.product-view .compact-detail .activation-guide{padding-block:11px}
-.product-view .review-compact{grid-template-areas:"art options" "process options";grid-template-rows:auto auto}
-.review-compact>.feature{grid-area:art}
-.review-compact>.review-options{grid-area:options;min-width:0}
-.review-compact>.review-steps{grid-area:process;margin:0;padding:13px 15px}
-.review-compact .review-deliverables{margin:12px 0;padding:13px 15px}
-.review-compact .review-price{margin:10px 0 7px;padding-block:9px}
-.review-compact .review-price-explainer{margin:0 0 8px}
-@media(max-width:760px){
- .product-view .compact-detail:not(.spacing-reference),.product-view .compact-detail{grid-template-columns:minmax(0,1fr);row-gap:12px}
- .product-view .review-compact{grid-template-areas:"art" "options" "process";grid-template-rows:auto auto auto}
- .product-view .compact-detail>.feature img,.product-view .compact-detail:not(.spacing-reference)>.feature img{height:clamp(160px,52vw,245px);aspect-ratio:auto}
+.product-view .subview { max-width: 1120px; padding-bottom: 60px }
+.detail, .product-info {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 5vw, 76px);
 }
-
-/* Keep the action and its explanation together without pushing content down. */
-.product-view .product-contact { container: product-contact / inline-size; margin-block: 12px 10px; }
-.product-view .product-contact__row { display: grid; gap: 8px; align-items: stretch; }
-.product-view .compact-detail .product-contact .trust-note { margin: 0; min-width: 0; align-content: center; }
-.product-view .product-contact .cta {
- display: flex; align-items: center; justify-content: center; min-width: 0;
- min-height: 52px; width: 100%; box-sizing: border-box; margin: 0; padding: 10px 14px;
- border-radius: 12px;
- text-align: center; text-decoration: none; font-weight: 750; line-height: 1.25;
+.detail {
+  grid-template-areas: "art title" "art options";
+  grid-template-rows: auto 1fr;
+  align-items: start;
 }
-.product-view .product-contact .cta:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-@container product-contact (min-width: 420px) {
- .product-view .product-contact__row { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.feature {
+  grid-area: art;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--soft);
 }
-
-/* Keep the dark storefront neutral unless a visible Retail choice is selected. */
-html[data-theme="dark"] body.product-view {
- background: var(--bg);
+.feature img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover }
+.product-heading { grid-area: title; padding-bottom: 22px }
+.label { color: var(--accent); font-size: .92rem; font-weight: 700 }
+.detail h1 { margin: 6px 0; font-size: clamp(1.85rem, 3.1vw, 2.8rem); text-wrap: balance }
+.delivery-note { font-size: .91rem; color: var(--muted) }
+.product-options { grid-area: options; min-width: 0 }
+.product-options .cta { width: 100%; font-size: 1rem }
+.note { margin: 10px auto 0; font-size: .82rem; color: var(--muted); text-align: center; text-wrap: balance; max-width: 52ch }
+.product-info {
+  padding-top: 32px;
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: .94rem;
 }
-html[data-theme="dark"] body.product-view.variant-view::before {
- background: none;
+.product-info h2, .review-deliverables h2 {
+  font-size: 1.22rem;
+  color: var(--ink);
+  margin-bottom: 14px;
+  letter-spacing: -.025em;
 }
-html[data-theme="dark"] body.product-view:not(:has(.edition-choices input[data-retail]:checked:not([hidden]))) .global-header {
- background: var(--bg);
- border-bottom-color: var(--line);
+.product-info strong, .product-info dt { color: var(--ink); font-weight: 700 }
+.product-info section + section, .product-info aside + section { margin-top: 28px }
+@media (max-width: 800px) {
+  .detail {
+    grid-template-columns: min(28vw, 140px) minmax(0, 1fr);
+    grid-template-areas: "art title" "options options";
+    gap: 22px 16px;
+    align-items: center;
+  }
+  .product-view .subview { max-width: 590px; padding-bottom: 36px }
+  .feature { border-radius: 13px }
+  .product-heading { padding: 0 }
+  .detail h1 { font-size: clamp(1.4rem, 5.7vw, 2rem); overflow-wrap: anywhere }
+  .label, .delivery-note { font-size: .8rem }
+  .product-info { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; margin-top: 24px }
+  .product-info h2, .review-deliverables h2 { font-size: 1.12rem; margin-bottom: 10px }
+  .product-info section + section, .product-info aside + section { margin-top: 24px }
 }
-html[data-theme="dark"] body.product-view:not(:has(.edition-choices input[data-retail]:checked:not([hidden]))) .feature {
- background: var(--card);
- outline-color: var(--line);
- box-shadow: none;
-}
-html[data-theme="dark"] body.variant-view:has(.edition-choices input[data-retail][hidden]:checked) .detail .cta {
- background: var(--btn);
-}
-html[data-theme="dark"] body.variant-view:has(.edition-choices input[data-retail][hidden]:checked) .detail .label::before {
- background: var(--btn);
-}
-html[data-theme="dark"] body.variant-view:has(.edition-choices input[data-retail][hidden]:checked) .detail .label .edition-name,
-html[data-theme="dark"] body.variant-view .edition-choices .choice-static.choice-retail:has(input[hidden]:checked) {
- background: var(--card);
- color: var(--ink);
- border-color: var(--line);
- outline: none;
- box-shadow: none;
-}
-html[data-theme="dark"] .variant-view .choice-static.choice-retail .edition-copy strong {
- color: var(--ink);
-}
-body.variant-view:has(.edition-choices input[data-retail]:checked:not([hidden])) .global-header {
- background: color-mix(in srgb, var(--retail-first) 76%, var(--bg));
- border-bottom-color: var(--retail-edge);
-}
-html[data-theme="dark"] body.variant-view:has(.edition-choices input[data-retail]:checked:not([hidden])) {
- background: radial-gradient(ellipse at 24% 22%, var(--retail-night-first), var(--retail-night-second) 56%, var(--bg) 94%);
-}
-html[data-theme="dark"] body.variant-view:has(.edition-choices input[data-retail]:checked:not([hidden])) .global-header {
- background: color-mix(in srgb, var(--retail-night-first) 84%, var(--bg));
-}
-body.variant-view:has(.edition-choices input[data-retail]:checked:not([hidden])) .global-header {
- --card: color-mix(in srgb, white 46%, var(--retail-second));
- --line: color-mix(in srgb, var(--retail-edge) 60%, var(--card));
- --ink: color-mix(in srgb, #0a2144 84%, var(--retail-edge));
- color: var(--ink);
-}
-html[data-theme="dark"] body.variant-view:has(.edition-choices input[data-retail]:checked:not([hidden])) .global-header {
- --card: color-mix(in srgb, var(--retail-night-second) 82%, #101c2f);
- --line: color-mix(in srgb, var(--retail-edge) 70%, var(--card));
- --ink: color-mix(in srgb, #fff 85%, var(--retail-edge));
-}
-body.variant-view:has(.edition-choices input[data-retail]:checked:not([hidden])) .global-header :is(.word, nav a) {
- color: var(--ink);
+@media (max-width: 365px) {
+  .detail { grid-template-columns: 25vw minmax(0, 1fr); column-gap: 12px }
+  .detail h1 { font-size: 1.25rem }
 }

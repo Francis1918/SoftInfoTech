@@ -51,10 +51,11 @@ if(typeof document!=='undefined')document.querySelectorAll('[data-catalog-search
  }
  input.addEventListener('input',render);
  document.addEventListener('pointerdown',e=>{if(!box.contains(e.target))results.hidden=true;});
+ box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget))results.hidden=true;});
  input.addEventListener('focus',render);
  box.addEventListener('submit',e=>{e.preventDefault();if(rows.length)location.assign(new URL(rows[0].product[2],catalogRoot).href);});
  box.addEventListener('keydown',e=>{
- if(e.key==='Escape'){input.value='';render();input.focus();return;}
+ if(e.key==='Escape' && input.value){e.preventDefault();e.stopPropagation();input.value='';render();input.focus();return;}
  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
  const links=Array.from(list.querySelectorAll('a'));if(!links.length)return;
  const i=links.indexOf(document.activeElement);e.preventDefault();

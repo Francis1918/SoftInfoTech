@@ -1,5 +1,12 @@
-.product-view .trust-note{border:1px solid #3f847f;border-inline-start:3px solid #3f847f;border-radius:12px;padding:12px 14px;margin:16px 0;background:#e4f2ee;color:#113d39}
-html[data-theme="dark"] .product-view .trust-note{border-color:#66aaa0;background:#183731;color:#e2f6ef}
-.trust-note strong{display:block;font-size:1.05rem;line-height:1.35}
-.product-view .trust-note p{margin:4px 0 0;line-height:1.5}
-.product-view .price-no-fees{margin:8px 0 11px;font-size:.92rem;line-height:1.45;color:var(--ink)}.price-no-fees strong{font-weight:750}
+.trust-note { border-inline-start: 3px solid var(--accent); padding-left: 16px }
+.trust-note p { margin-top: 3px }
+.price-no-fees {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  margin: 16px 0;
+  font-size: .875rem;
+}
+.compare-editions:not([open]) + .price-no-fees { margin-top: 3px }
+.price-no-fees svg { color: var(--accent) }
