@@ -22,7 +22,7 @@
     root.dataset.theme = resolved;
     root.dataset.themeMode = mode;
     if (!picker) return;
-    summary.setAttribute('aria-label', 'Tema: ' + names[mode]);
+    summary.setAttribute('aria-label', 'Cambiar tema. ' + names[mode]);
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === mode)));
   }
   mode = load();
