@@ -286,14 +286,29 @@ def home_page(rows, mode):
           <span class="sr-only" data-spot-announcement role="status">Destacado 1 de {len(highlights)}. {escape(first["title"])}</span>
         </div>'''
             script = json_tag("showcase-data", highlights) + '<script defer src="media/showcase.js"></script>'
+        reserve = "".join(
+            f'<div class="showcase-copy-size" aria-hidden="true"><p class="showcase-mode">{escape(slide["mode"])}</p>'
+            f'<p class="showcase-title">{escape(slide["title"])}</p>'
+            f'<p class="showcase-description">{escape(slide["description"])}</p></div>'
+            for slide in highlights
+        )
         showcase = f'''<section class="hero showcase" aria-label="Productos destacados" style="--spot-accent: {first["accent"]}">
+  <div class="showcase-background" aria-hidden="true"><div class="showcase-backdrop"></div></div>
   <div class="wrap showcase-inner">
-    <div class="showcase-image" data-intro>{image("index.html", first["id"])}</div>
+    <div class="showcase-image" data-intro>
+      <div class="showcase-frames"><div class="showcase-frame">
+        <div class="showcase-glow" aria-hidden="true"></div>
+        {image("index.html", first["id"])}
+      </div></div>
+    </div>
     <div class="showcase-content">
       <div class="showcase-copy">
-        <p class="showcase-mode">{escape(first["mode"])}</p>
-        <h1>{escape(first["title"])}</h1>
-        <p class="showcase-description">{escape(first["description"])}</p>
+        <div class="showcase-copy-current">
+          <p class="showcase-mode">{escape(first["mode"])}</p>
+          <h1 class="showcase-title">{escape(first["title"])}</h1>
+          <p class="showcase-description">{escape(first["description"])}</p>
+        </div>
+        {reserve}
       </div>
       <div class="showcase-actions">
         <p class="showcase-price"{' hidden' if not first["price"] else ''}><span data-spot-prefix{' hidden' if not first["starting"] else ''}>Desde</span> <strong data-spot-price>{first["price"]}</strong></p>

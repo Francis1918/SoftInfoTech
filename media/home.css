@@ -86,9 +86,21 @@
 .home-support { margin-top: 48px; background: var(--soft); padding-block: 48px }
 .home-support p { max-width: 65ch }
 .home-catalog-link { margin-top: 12px }
-.showcase {
+.showcase { position: relative; isolation: isolate; overflow: clip }
+.showcase-background, .showcase-glow, .showcase-frames,
+.showcase-backdrop, .showcase-frame { position: absolute; inset: 0 }
+.showcase-background, .showcase-glow { pointer-events: none }
+.showcase-background { z-index: -1 }
+.showcase-backdrop {
   background: radial-gradient(ellipse at 80% 64%,
     color-mix(in srgb, var(--hero-bg), var(--spot-accent) 24%), var(--hero-bg) 70%);
+}
+.showcase-glow {
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--hero-bg), var(--spot-accent) 22%), transparent 75%);
+}
+@media (min-width: 821px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .showcase-background { bottom: -14px }
+  .showcase-glow { bottom: -7px }
 }
 .showcase-inner {
   display: grid;
@@ -99,10 +111,12 @@
   padding-block: clamp(32px, 4.6vw, 64px);
 }
 .showcase-content { grid-area: copy; min-width: 0 }
-.showcase-copy { min-block-size: 14rem }
-.showcase-copy h1 {
-  font-size: clamp(2.25rem, 4.05vw, 3.5rem);
-  line-height: 1.02;
+.showcase-copy { display: grid; min-block-size: 14rem }
+.showcase-copy > * { grid-area: 1 / 1; min-width: 0 }
+.showcase-copy-size { visibility: hidden }
+.showcase-title {
+  font: 700 clamp(2.25rem, 4.05vw, 3.5rem)/1.02 var(--display-font);
+  letter-spacing: -.04em;
   margin-block: 10px 14px;
   overflow-wrap: anywhere;
 }
@@ -118,7 +132,6 @@
   width: 100%;
   aspect-ratio: 1.45;
   border-radius: var(--card-radius);
-  background: radial-gradient(ellipse, color-mix(in srgb, var(--hero-bg), var(--spot-accent) 22%), transparent 75%);
 }
 .showcase-image img {
   position: absolute;
@@ -130,7 +143,7 @@
   margin: auto;
   mask-image: linear-gradient(90deg, transparent, #000 7% 93%, transparent);
 }
-.showcase-image::after {
+.showcase-image[data-intro]::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -180,7 +193,7 @@
   }
   .showcase-image { max-height: min(55vw, 310px) }
   .showcase-copy { min-block-size: 9.4rem }
-  .showcase-copy h1 { font-size: clamp(1.9rem, 6vw, 3rem); margin-block: 6px 10px }
+  .showcase-title { font-size: clamp(1.9rem, 6vw, 3rem); margin-block: 6px 10px }
   .showcase-actions { grid-template-columns: minmax(0, 1fr) minmax(0, max-content) }
   .showcase-actions .cta { min-height: 44px }
   .showcase-controls { margin-top: 12px }

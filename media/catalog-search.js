@@ -161,7 +161,9 @@
       link.textContent = item.name + (target.search ? ' · ' + item.label : '');
       subtitle.textContent = item.family;
       link.append(subtitle);
-      link.addEventListener('click', () => saveOrigin(link, catalogUrl({ ...state, query: term }), item.id));
+      link.addEventListener('click', event => {
+        if (sameTab(event)) saveOrigin(link, catalogUrl({ ...state, query: term }), item.id);
+      });
       row.append(link);
       suggestions.append(row);
     }
@@ -169,18 +171,30 @@
       'No encontramos resultados. Prueba otro nombre o categoría.';
   }
 
-  function saveOrigin(link, origin, id) {
+  function sameTab(event) {
+    const target = event.currentTarget.target;
+    return (!target || target === '_self') && event.button === 0 &&
+      !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  }
+
+  function storeOrigin(origin) {
     try {
-      sessionStorage.setItem(storageKey, JSON.stringify({
-        from: origin.pathname + origin.search, target: new URL(link.href, location.href).pathname,
-        focus: id, scroll: scrollY,
-      }));
+      sessionStorage.setItem(storageKey, JSON.stringify(origin));
     } catch {}
   }
 
-  function loadOrigin() {
+  function saveOrigin(link, origin, id) {
+    const saved = {
+      from: origin.pathname + origin.search, target: new URL(link.href, location.href).pathname,
+      focus: id, scroll: scrollY,
+    };
+    storeOrigin(saved);
+    return saved;
+  }
+
+  function loadOrigin(snapshot) {
     try {
-      const saved = JSON.parse(sessionStorage.getItem(storageKey));
+      const saved = snapshot ?? JSON.parse(sessionStorage.getItem(storageKey));
       if (!saved) return null;
       const url = new URL(saved.from, catalog);
       const categoryPath = [...families].find(key => new URL(key + '/index.html', catalog).pathname === url.pathname);
@@ -192,8 +206,10 @@
     }
   }
 
-  function restore() {
-    const saved = loadOrigin();
+  let returnMotion;
+  function restore(event) {
+    const traversal = event.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    const saved = loadOrigin(traversal ? history.state?.[storageKey] : null);
     if (!saved || saved.from.href !== location.href) return;
     const product = cards.find(card => card.dataset.product === saved.focus && !card.hidden);
     const link = product?.querySelector('[data-detail]');
@@ -202,7 +218,16 @@
     link.focus({ preventScroll: true });
     if (Number.isFinite(saved.scroll)) window.scrollTo({ top: saved.scroll, behavior: 'instant' });
     const position = link.getBoundingClientRect();
-    if (position.top < 0 || position.bottom > innerHeight) link.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    if (position.bottom <= form.closest('header').offsetHeight || position.top >= innerHeight) {
+      link.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
+    if (!reduceMotion.matches) {
+      returnMotion?.cancel();
+      returnMotion = link.querySelector('.card-art')?.animate(
+        [{ opacity: .88 }, { opacity: 1 }],
+        { duration: 170, easing: 'cubic-bezier(.2,.75,.25,1)' }
+      );
+    }
   }
 
   if (listing) {
@@ -291,7 +316,11 @@
     controls.hidden = false;
     for (const { card, id, favorite, link } of entries) {
       favorite.hidden = false;
-      link.addEventListener('click', () => saveOrigin(link, listingUrl(), id));
+      link.addEventListener('click', event => {
+        if (!sameTab(event)) return;
+        const saved = saveOrigin(link, listingUrl(), id);
+        history.replaceState({ ...history.state, [storageKey]: saved }, '');
+      });
       favorite.addEventListener('click', () => {
         if (favorites.has(id)) favorites.delete(id);
         else favorites.add(id);
@@ -305,7 +334,7 @@
     }
     for (const link of [...filters, clear, reset]) {
       link.addEventListener('click', event => {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!sameTab(event)) return;
         event.preventDefault();
         changeListing(new URL(link.href), event.detail > 0 && filters.includes(link));
         if (link === reset) favoriteFilter.focus();
@@ -339,11 +368,14 @@
       }
     });
     reduceMotion.addEventListener('change', () => {
-      if (reduceMotion.matches) filterAnimation?.cancel();
+      if (reduceMotion.matches) {
+        filterAnimation?.cancel();
+        returnMotion?.cancel();
+      }
     });
     window.addEventListener('pageshow', event => {
       if (event.persisted) renderListing();
-      restore();
+      restore(event);
     });
     renderListing();
   } else {
@@ -354,11 +386,16 @@
   }
 
   const back = document.querySelector('[data-back]');
-  const saved = back && loadOrigin();
+  const saved = back && loadOrigin(history.state?.[storageKey]);
   if (saved?.target === location.pathname) {
     back.href = saved.from.href;
     if (saved.from.pathname === catalog.pathname || saved.from.search) back.textContent = '← Volver a resultados';
     if (saved.from.search) input.value = saved.from.searchParams.get('q') ?? '';
+    const snapshot = { ...saved, from: saved.from.pathname + saved.from.search };
+    history.replaceState({ ...history.state, [storageKey]: snapshot }, '');
+    back.addEventListener('click', event => {
+      if (sameTab(event)) storeOrigin(snapshot);
+    });
   }
   input.addEventListener('input', showSuggestions);
   form.addEventListener('keydown', event => {

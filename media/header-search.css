@@ -1,5 +1,7 @@
+html { scroll-padding-top: 88px }
 .global-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 10;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
@@ -80,7 +82,27 @@
 .searchResults small { display: block; margin-top: 3px; color: var(--muted) }
 .searchSummary, .searchEmpty { margin: 5px 10px 8px; font-size: .9rem; color: var(--muted) }
 
+@supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+  .global-header[data-scrolled] { background: transparent }
+  .global-header[data-scrolled]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--bg) 91%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .searchResults {
+    background: color-mix(in srgb, var(--card) 94%, transparent);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+}
+
 @media (max-width: 820px) {
+  html { scroll-padding-top: 76px }
   .header-inner { min-height: 64px; gap: 0; flex-wrap: wrap; padding-block: 9px }
   .header-inner .word { margin-inline-end: auto }
   .theme-picker summary { border: none }

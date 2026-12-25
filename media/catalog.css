@@ -115,7 +115,6 @@ body:not(:has(.mobile-trigger)) .header-inner { justify-content: space-between }
   z-index: -1;
   opacity: .09;
   background: radial-gradient(ellipse at center, var(--product-accent, var(--product-default)), transparent 72%);
-  transition: opacity 220ms var(--ease);
 }
 .product-art img {
   width: 100%;
@@ -177,11 +176,11 @@ body:not(:has(.mobile-trigger)) .header-inner { justify-content: space-between }
 .card-price strong { font: 700 1.125rem/1.12 var(--display-font); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink) }
 .variant-prices .more { min-height: 0; line-height: 1.15; font-size: 1.125rem }
 .detail-page > .crumb { margin: 0 0 12px }
-.detail-page .detail { animation: detail-open 240ms var(--ease) both }
-:active-view-transition .detail-page .detail { animation: none }
+.detail-page .detail-art { animation: detail-open 170ms var(--ease) both }
+:active-view-transition .detail-page .detail-art { animation: none }
 @keyframes detail-open {
-  from { transform: translateY(14px) scale(.985); opacity: .84 }
-  to { transform: none; opacity: 1 }
+  from { opacity: .88 }
+  to { opacity: 1 }
 }
 .detail {
   display: grid;
@@ -306,9 +305,10 @@ body:has(dialog[open]) { overflow: hidden }
   .hero-actions .cta.secondary:hover { background: var(--hero-bg); color: var(--hero-focus) }
   .filters a:hover, .variant-choice:hover { border-color: var(--accent) }
   .more:hover, .footer-link:hover { text-decoration: underline }
-  .product-card .product-art img { transition: transform 220ms var(--ease) }
-  .product-card:hover .product-art img { transform: scale(1.03) }
-  .product-card:hover .product-art::before { opacity: .16 }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card-art img { transition: transform 240ms var(--ease) }
+  .card-link:hover .card-art img { transform: scale(1.03) }
 }
 @media (max-width: 700px) {
   .listing, .detail-page, .unavailable { padding-block: 20px 40px }
@@ -355,7 +355,6 @@ body:has(dialog[open]) { overflow: hidden }
   html:has(body.has-purchase-dock) { scroll-padding-bottom: calc(var(--dock-height, 145px) + 12px) }
 }
 @media (prefers-reduced-motion: reduce) {
-  .product-card:hover .product-art img, .stepper button:active,
+  .stepper button:active,
   :is(.favorite-button, .favorites-filter):active { transform: none }
-  .product-card:hover .product-art::before { opacity: .09 }
 }
