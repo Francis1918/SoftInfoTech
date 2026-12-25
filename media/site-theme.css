@@ -1,9 +1,23 @@
 @font-face {
-  font-family: "Plus Jakarta Sans";
+  font-family: "DM Sans";
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400;
   font-display: swap;
-  src: url("plus-jakarta-sans.woff2?v=fd0e3dd") format("woff2");
+  src: url("dm-sans-400.ttf") format("truetype");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("dm-sans-700.ttf") format("truetype");
+}
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("manrope-700.ttf") format("truetype");
 }
 
 :root {
@@ -33,6 +47,8 @@
   --pad: clamp(18px, 6vw, 110px);
   --gap: clamp(14px, 1.7vw, 26px);
   --ease: cubic-bezier(.2,.75,.25,1);
+  --text-font: "DM Sans", system-ui, sans-serif;
+  --display-font: Manrope, system-ui, sans-serif;
 }
 
 [data-theme="dark"] {
@@ -58,15 +74,15 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 500 1rem/1.55 "Plus Jakarta Sans", system-ui, sans-serif;
+  font: 400 1rem/1.55 var(--text-font);
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0 }
-h1, h2, h3 { line-height: 1.15; font-weight: 750; letter-spacing: -.04em }
+h1, h2, h3 { font-family: var(--display-font); line-height: 1.14; font-weight: 700; letter-spacing: -.04em }
 h1 { font-size: clamp(2rem, 3.6vw, 3.25rem) }
 h2 { font-size: clamp(1.55rem, 2.45vw, 2.25rem) }
 a { color: inherit; text-decoration: none }
-button, input { color: inherit; font: inherit }
+button, input, select { color: inherit; font: inherit }
 button, summary { cursor: pointer }
 button { padding: 0; background: transparent; border: 0 }
 img { display: block; max-width: 100% }

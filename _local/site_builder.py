@@ -39,6 +39,13 @@ ART_SIZE = {
 PREVIEW_CHANNEL = {"mode": "preview", "destination": "https://wa.me/12025550110"}
 MENU = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>'
 SEARCH = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>'
+HEART = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.5c0 3.7-3.3 6.7-8.8 11.3C6.5 15.2 3.2 12.2 3.2 8.5a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"/></svg>'
+FEATURED = {
+    "windows-11-enterprise": "Revisa los requisitos de esta edición antes de elegir.",
+    "office-2024": "Compara las modalidades de esta edición de Office.",
+    "avast-ultimate": "Antivirus y VPN en un mismo plan.",
+    "turnitin": "Revisa la similitud y las señales de IA en un documento.",
+}
 WHATSAPP = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.9l1-3.5a8.6 8.6 0 1 1 3 2.8L4 19.9Z"/><path d="M9 8.9c-.7.8.1 2.5 1.5 3.9 1.3 1.3 3 2 3.8 1.3l.8-.8-2.1-1.2-.7.7c-1.2-.6-1.9-1.3-2.4-2.4l.7-.7-1-1.9-.6 1.1Z"/></svg>'
 THEME = '''<details class="theme-picker">
       <summary aria-label="Cambiar tema" title="Cambiar tema">
@@ -200,7 +207,8 @@ def page(path, title, content, mode, index=None, config=None, home=False):
   <meta name="description" content="Vista de demostración de SoftInfoTech.">
   <title>{escape(title)} · SoftInfoTech</title>
   <link rel="icon" href="{asset("mark.svg")}" type="image/svg+xml">
-  <link rel="preload" href="{asset("plus-jakarta-sans.woff2")}?v=fd0e3dd" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{asset("dm-sans-400.ttf")}" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="{asset("manrope-700.ttf")}" as="font" type="font/ttf" crossorigin>
   <script src="{asset("site-theme.js")}"></script>
   <link rel="stylesheet" href="{asset("site-theme.css")}">
   <link rel="stylesheet" href="{asset("header-search.css")}">
@@ -249,38 +257,64 @@ def categories(path, rows):
 def home_page(rows, mode):
     if mode == "demo":
         title = "Conoce la propuesta de SoftInfoTech"
-        description = "Esta es una demostración visual. Las ofertas todavía no están disponibles."
-        actions = f'<a class="cta" href="{DEMO}">Ver demostración</a>'
-        note, below = "", ""
-    else:
-        title = "Software para tu equipo, con ayuda para activarlo"
-        description = "Encuentra opciones de software. Consulta precios en USD y recibe ayuda por WhatsApp para elegir e instalar."
-        actions = f'<a class="cta" href="{CATALOG}">Ver catálogo</a><a class="cta secondary" href="#borrador-general">Consultar por WhatsApp</a>'
-        note = '<p class="hero-note">En tu primer mensaje, evita enviar contraseñas, claves o documentos.</p>'
-        featured_ids = {"windows-11-pro", "office-2021", "avast-ultimate"}
-        featured = "".join(card("index.html", product, mode, heading="h3", lazy=True) for product in groups(rows)
-                           if product[0]["product_id"] in featured_ids)
-        below = f'''<section class="wrap home-section"><h2>Categorías</h2>{categories("index.html", rows)}</section>
-  <section class="wrap home-section"><h2>Productos destacados</h2><div class="product-grid">{featured}</div></section>
-  <section class="home-support" id="soporte"><div class="wrap">
-    <h2>Cómo consultar y recibir ayuda</h2>
-    <p>Elige una opción en la ficha y revisa su precio, sus requisitos y el borrador editable.</p>
-    <details id="borrador-general" open><summary>Borrador simulado de consulta general</summary>
-      <p>Hola, necesito ayuda de SoftInfoTech. Mi consulta es sobre:</p>
-    </details>
-  </div></section>'''
-    content = f'''<section class="hero">
+        content = f'''<section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <h1>{title}</h1><p>{description}</p>
-      <div class="hero-actions">{actions}</div>
-      {note}
+      <h1>{title}</h1>
+      <p>Esta es una demostración visual. Las ofertas todavía no están disponibles.</p>
+      <div class="hero-actions"><a class="cta" href="{DEMO}">Ver demostración</a></div>
     </div>
     <div class="hero-visual" aria-hidden="true"><div class="hero-art"></div></div>
   </div>
+</section>'''
+        return page("index.html", title, content, mode, home=True)
+
+    products = {product[0]["product_id"]: product for product in groups(rows)}
+    highlights = [featured_item(products[key]) for key in FEATURED if key in products]
+    if not highlights and products:
+        highlights = [featured_item(next(iter(products.values())))]
+    showcase = ""
+    if highlights:
+        first = highlights[0]
+        controls = ""
+        script = ""
+        if len(highlights) > 1:
+            controls = f'''<div class="showcase-controls" role="group" aria-label="Cambiar destacado" hidden>
+          <button type="button" data-spot-step="-1" aria-label="Destacado anterior">←</button>
+          <button type="button" data-spot-step="1" aria-label="Destacado siguiente">→</button>
+          <span data-spot-position aria-hidden="true">1 / {len(highlights)}</span>
+          <span class="sr-only" data-spot-announcement role="status">Destacado 1 de {len(highlights)}. {escape(first["title"])}</span>
+        </div>'''
+            script = json_tag("showcase-data", highlights) + '<script defer src="media/showcase.js"></script>'
+        showcase = f'''<section class="hero showcase" aria-label="Productos destacados" style="--spot-accent: {first["accent"]}">
+  <div class="wrap showcase-inner">
+    <div class="showcase-image" data-intro>{image("index.html", first["id"])}</div>
+    <div class="showcase-content">
+      <div class="showcase-copy">
+        <p class="showcase-mode">{escape(first["mode"])}</p>
+        <h1>{escape(first["title"])}</h1>
+        <p class="showcase-description">{escape(first["description"])}</p>
+      </div>
+      <div class="showcase-actions">
+        <p class="showcase-price"{' hidden' if not first["price"] else ''}><span data-spot-prefix{' hidden' if not first["starting"] else ''}>Desde</span> <strong data-spot-price>{first["price"]}</strong></p>
+        <a class="cta showcase-link" href="{escape(first["href"])}">Ver detalle <span aria-hidden="true">→</span></a>
+      </div>
+      {controls}
+    </div>
+  </div>
 </section>
-{below}'''
-    return page("index.html", title, content, mode, search_index("index.html", rows, mode), home=True)
+{script}'''
+    content = f'''{showcase}
+<section class="wrap home-section">
+  {'<h1>Catálogo de SoftInfoTech</h1>' if not highlights else '<h2>Explora el catálogo</h2>'}
+  {categories("index.html", rows)}
+  <a class="more home-catalog-link" href="{CATALOG}">Ver todo el catálogo <span aria-hidden="true">→</span></a>
+</section>
+<section class="home-support" id="soporte"><div class="wrap">
+  <h2>Soporte</h2>
+  <p>Abre una ficha para revisar sus condiciones o preparar una consulta. Evita compartir archivos, claves o contraseñas en el primer mensaje.</p>
+</div></section>'''
+    return page("index.html", "Inicio", content, mode, search_index("index.html", rows, mode), home=True)
 
 
 def caption(row, review_unit=True):
@@ -307,29 +341,62 @@ def detail_link(path, variants):
     return target + ("?" + urlencode({"variante": variants[0]["variant_slug"]}) if len(variants) == 1 else "")
 
 
+def starting_price(product):
+    amounts = [row["unit_price_minor"] for row in product
+               if type(row["unit_price_minor"]) is int and row["unit_price_minor"] > 0]
+    return min(amounts, default=None)
+
+
+def product_mode(product):
+    row = product[0]
+    devices = [item["devices_per_unit"] for item in product]
+    if len(product) > 1 and all(devices) and len({item["term_label"] for item in product}) == 1:
+        duration = f' · {row["term_label"]}' if row["term_label"] else ""
+        return f'{" o ".join(map(str, devices))} dispositivos{duration}'
+    labels = [caption(item, review_unit=False).replace("Activación telefónica", "Telefónica") for item in product]
+    return " · ".join(labels) + (" · por documento" if row["offer_type"] == "review" else "")
+
+
+def featured_item(product):
+    row = product[0]
+    key = row["product_id"]
+    width, height = ART_SIZE.get(key, (920, 920))
+    amount = starting_price(product)
+    return {
+        "id": key, "title": row["product_name"], "mode": offer_type(row),
+        "price": money(amount) if amount is not None else "", "starting": len(product) > 1,
+        "description": FEATURED.get(key, product_mode(product)),
+        "accent": PRODUCT_ACCENTS[key], "href": detail_link("index.html", product),
+        "image": f"media/{key}.webp", "width": width, "height": height,
+    }
+
+
 def card(path, product, mode, heading="h2", lazy=False, hidden=False):
     row = product[0]
     demo = mode == "demo"
-    review = row["offer_type"] == "review"
-    lines = "".join(
-        f'<li class="review-price"><span>{escape(caption(variant, review_unit=False))}</span>'
-        f'<strong>{money(variant["unit_price_minor"])}</strong></li>' if review else
-        f'<li><span>{escape(caption(variant))}</span>'
-        f'<strong>{money(variant["unit_price_minor"])} <small>por {variant["unit_label"]}</small></strong></li>'
-        for variant in product
-    )
+    amount = starting_price(product)
+    price_prefix = '<span>Desde</span>' if len(product) > 1 and amount is not None else ""
+    price = f'<strong>{money(amount)}</strong>' if amount is not None else '<span>Consultar precio</span>'
     action = "Ver ejemplo ficticio" if demo else "Ver opciones" if len(product) > 1 else "Ver detalle"
     art = (
         f'<div class="card-art demo-art {row["product_id"]}" aria-hidden="true"></div>'
         if demo else f'<div class="card-art product-art">{image(path, row["product_id"], lazy)}</div>'
     )
-    return f'''<article class="product-card" data-product="{row["product_id"]}" {product_theme(row)}{' hidden' if hidden else ''}>
-    {art}
-    <div class="card-content">
-      <p class="type-label">{offer_type(row)}</p><{heading}>{escape(row["product_name"])}</{heading}>
-      <ul class="variant-prices">{lines}</ul>
-      <a class="more" data-detail href="{escape(detail_link(path, product))}" aria-label="{action}: {escape(row["product_name"])}">{action} <span aria-hidden="true">→</span></a>
-    </div>
+    name = escape(row["product_name"])
+    favorite = "" if demo else (
+        f'<button type="button" class="favorite-button" data-favorite hidden aria-pressed="false" '
+        f'aria-label="Guardar {name} en favoritos">{HEART}</button>'
+    )
+    return f'''<article class="product-card" data-product="{row["product_id"]}" data-price="{amount if amount is not None else ''}" {product_theme(row)}{' hidden' if hidden else ''}>
+    <a class="card-link" data-detail href="{escape(detail_link(path, product))}" aria-label="{action}: {name}">
+      {art}
+      <div class="card-content">
+        <{heading}>{name}</{heading}>
+        <p class="card-mode">{escape(product_mode(product))}</p>
+        <div class="variant-prices"><p class="card-price">{price_prefix}{price}</p><span class="more" aria-hidden="true">→</span></div>
+      </div>
+    </a>
+    {favorite}
   </article>'''
 
 
@@ -350,7 +417,7 @@ def search_index(path, rows, mode):
 def listing(path, rows, mode, family=None):
     demo = mode == "demo"
     title = "Demostración" if demo else CATEGORIES[family] if family else "Catálogo"
-    description = "Contenido ilustrativo con datos ficticios." if demo else "Explora las opciones y sus precios de referencia en USD."
+    description = "<p>Contenido ilustrativo con datos ficticios.</p>" if demo else ""
     products = groups(rows)
     prioritized = {
         product[0]["product_id"]
@@ -374,16 +441,24 @@ def listing(path, rows, mode, family=None):
                 href = relative(path, f"catalogo/{key}/index.html")
                 selected = ' aria-current="page"' if key == family else ''
                 links.append(f'<a data-category="{key}" href="{href}"{selected}>{label}</a>')
-        filters = f'''<nav class="filters" aria-label="Categorías">{"".join(links)}</nav>
+        filters = f'''<div class="filter-bar"><nav class="filters" aria-label="Categorías">{"".join(links)}</nav>
+    <div class="catalog-controls" hidden>
+      <label class="sort-control">Ordenar <select name="orden">
+        <option value="">Destacados</option><option value="az">Nombre A–Z</option>
+        <option value="asc">Menor precio</option><option value="desc">Mayor precio</option>
+      </select></label>
+      <button type="button" class="favorites-filter" aria-pressed="false">{HEART} Favoritos</button>
+    </div></div>
     <div class="listing-state" data-listing data-family="{family or ""}">
       <p data-results role="status" hidden></p>
       <div class="listing-actions" hidden><button type="button" class="more" data-edit>Editar búsqueda</button>
         <a class="more" data-clear href="{all_url}">Limpiar búsqueda</a></div>
+      <p class="favorites-empty" hidden><span data-favorites-empty></span> <a class="more" data-reset-favorites href="{all_url}">Volver al catálogo</a></p>
     </div>
     <noscript><p>El catálogo puede recorrerse por categorías. Activa JavaScript para aplicar una búsqueda.</p></noscript>'''
     content = f'''<section class="wrap listing">
     {filters if demo else ""}
-    <div class="intro"><h1>{title}</h1><p>{description}</p></div>
+    <div class="intro"><h1>{title}</h1>{description}</div>
     {filters if not demo else ""}
     <div class="product-grid">{cards}</div>
   </section>'''

@@ -4,7 +4,7 @@ async (page) => {
   const complete = root + 'pruebas-revision/';
   const windows = complete + 'catalogo/windows/windows-11-pro/index.html?variante=retail';
   const reviews = complete + 'catalogo/similitud-ia/index.html';
-  const shots = '_local/capturas/e11.5/';
+  const shots = '_local/capturas/e11.6/';
   const assert = (value, message) => { if (!value) throw new Error(message); };
   const errors = [];
   const requests = [];
@@ -12,6 +12,7 @@ async (page) => {
   const results = [];
   const paths = [
     ['portada', complete + 'index.html'],
+    ['catalogo', complete + 'catalogo/index.html'],
     ['revisiones', reviews],
     ['windows', windows],
   ];
@@ -66,7 +67,8 @@ async (page) => {
             return {
               theme: document.documentElement.dataset.theme,
               client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth,
-              font: [...document.fonts].some(font => font.family.includes('Jakarta') && font.status === 'loaded'),
+              font: ['Manrope', 'DM Sans'].every(name => [...document.fonts].some(font =>
+                font.family.includes(name) && font.status === 'loaded')),
               ratios, animation: document.getAnimations().length,
               cards: cards.map(card => ({
                 x: rect(card).x, y: rect(card).y, w: rect(card).width,
@@ -91,7 +93,8 @@ async (page) => {
             if (width === 1440) assert(cards.every(card => ['y', 'w', 'price', 'link'].every(
               key => Math.abs(card[key] - cards[0][key]) < .5
             )), 'Tarjetas, precios y enlaces alineados');
-            if (mobile) assert(cards.every(card => card.x === cards[0].x && card.w === cards[0].w), 'Columna única');
+            if (mobile) assert(cards[0].y === cards[1].y && cards[0].x !== cards[1].x &&
+              cards[2].y > cards[1].y && cards.every(card => Math.abs(card.w - cards[0].w) < .5), 'Dos tarjetas por fila');
           }
           if (name === 'windows') {
             assert(geometry.isLargeTarget, 'Controles de al menos 44 px');
@@ -102,7 +105,7 @@ async (page) => {
               await view.waitForFunction(() => document.querySelector('.purchase-bar').hasAttribute('data-fixed'));
               const bounds = await bar.boundingBox();
               assert(Math.abs(bounds.y + bounds.height - 550) < 1, 'Barra al pie');
-              if (width === 390) await view.screenshot({ path: shots + 'windows-barra-390-' + theme + '.png' });
+              if (width === 390) await view.screenshot({ path: shots + 'barra-390-' + theme + '.png' });
               await view.locator('#quantity').focus();
               await view.waitForFunction(() => !document.querySelector('.purchase-bar').hasAttribute('data-fixed'));
               await view.locator('#quantity').blur();
@@ -128,15 +131,19 @@ async (page) => {
               await view.waitForFunction(() => !document.querySelector('.purchase-bar').hasAttribute('data-fixed'));
             }
           }
-          if ([390, 1440].includes(width)) {
+          const capture = { portada: 'inicio', catalogo: 'catalogo', windows: 'ficha' }[name];
+          if (capture) {
+            await view.evaluate(() => scrollTo(0, 0));
+            await view.screenshot({ path: shots + 'despues-' + capture + '-' + width + '-' + theme + '.png' });
+          } else if ([390, 1440].includes(width) && theme === 'dark') {
             await view.locator('.product-card:not([hidden]) img').evaluateAll(async images => {
               for (const image of images) {
                 image.scrollIntoView({ block: 'center' });
                 await image.decode();
               }
-              if (images.length) scrollTo(0, 0);
+              scrollTo(0, 0);
             });
-            await view.screenshot({ path: shots + name + '-' + width + '-' + theme + '.png', fullPage: true });
+            await view.screenshot({ path: shots + 'revisiones-' + width + '-' + theme + '.png', fullPage: true });
           }
         }
       } finally {
