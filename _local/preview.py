@@ -62,6 +62,7 @@ if __name__ == "__main__":
                 folder = Path(temporary) / name
                 generate(folder, mode, case)
                 fixtures[name] = folder
-        print(f"http://127.0.0.1:{args.port}{PREFIX}index.html", flush=True)
+        page = "pruebas-revision/catalogo/index.html" if args.fixtures else "index.html"
+        print(f"http://127.0.0.1:{args.port}{PREFIX}{page}", flush=True)
         with ThreadingHTTPServer(("127.0.0.1", args.port), handler(fixtures)) as server:
             server.serve_forever()

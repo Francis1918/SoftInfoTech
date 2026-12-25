@@ -8,39 +8,52 @@
 
 :root {
   color-scheme: light;
-  --bg: #fff;
-  --ink: #101c38;
-  --muted: #52617a;
-  --soft: #f4f7fc;
+  --bg: #ffffff;
+  --ink: #0c1931;
+  --muted: #506079;
+  --soft: #f2f5fa;
   --card: #fff;
   --line: #dde4ef;
-  --accent: #1255d9;
+  --accent: #1358de;
   --focus: #1972ff;
+  --error: #b42318;
+  --confirmation: #087f5b;
+  --action: #155ced;
+  --action-hover: #0c4aca;
+  --action-text: #fff;
+  --hero-bg: #061327;
+  --hero-ink: #f5f8ff;
+  --hero-muted: #b3c3da;
+  --hero-focus: #8cc8ff;
+  --product-default: #3086ff;
+  --card-radius: 24px;
   --selected: #edf5ff;
   --shadow: 0 12px 32px #00000012;
   --width: 1240px;
   --pad: clamp(18px, 6vw, 110px);
   --gap: clamp(14px, 1.7vw, 26px);
-  --ease: cubic-bezier(.22,.7,.25,1);
+  --ease: cubic-bezier(.2,.75,.25,1);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #091224;
-  --ink: #f4f7ff;
-  --muted: #b4c2dc;
-  --soft: #101e36;
-  --card: #111f36;
+  --bg: #091222;
+  --ink: #f5f8ff;
+  --muted: #b3c3da;
+  --soft: #121f35;
+  --card: #121f35;
   --line: #293b58;
-  --accent: #80bbff;
+  --accent: #80bcff;
   --focus: #7dbdff;
+  --error: #ffb4ab;
+  --confirmation: #34d399;
   --selected: #172f54;
   --shadow: 0 12px 30px #0003;
 }
 
 * { box-sizing: border-box }
-html { scroll-behavior: smooth }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 170ms }
+html { background: var(--bg) }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 170ms; animation-timing-function: var(--ease) }
 body {
   margin: 0;
   background: var(--bg);
@@ -59,8 +72,8 @@ button { padding: 0; background: transparent; border: 0 }
 img { display: block; max-width: 100% }
 svg { flex: none; display: block }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px }
-.skip { position: fixed; z-index: 40; top: -10em; left: 14px; background: var(--bg); padding: 10px }
-.skip:focus { top: 12px }
+.skip { position: fixed; z-index: 40; top: 12px; left: 14px; background: var(--bg); padding: 10px }
+.skip:not(:focus) { clip-path: inset(50%); white-space: nowrap }
 .wrap, .subview { width: min(var(--width), 100% - 2 * var(--pad)); margin-inline: auto }
 .word {
   display: inline-flex;
@@ -80,15 +93,15 @@ svg { flex: none; display: block }
   min-height: 50px;
   border-radius: 10px;
   padding: 13px 22px;
-  background: #1259e5;
-  color: white;
+  background: var(--action);
+  color: var(--action-text);
   font-size: .965rem;
   line-height: 1.4;
   font-weight: 700;
   text-align: center;
-  transition: background-color .18s, transform .18s var(--ease);
+  transition: transform 120ms var(--ease);
 }
-.cta:active { transform: scale(.98) }
+.cta:active { transform: scale(.97) }
 .cta:focus-visible { outline-color: var(--focus); box-shadow: 0 0 0 4px var(--bg) }
 .more, .crumb {
   display: inline-flex;
@@ -103,8 +116,8 @@ svg { flex: none; display: block }
 .crumb svg { transform: rotate(180deg) }
 .more svg, .category svg:last-child { transition: transform .2s var(--ease) }
 .end {
-  background: #07132b;
-  color: #eef4ff;
+  background: var(--hero-bg);
+  color: var(--hero-ink);
   --accent: #76afff;
   --focus: #80baff;
   font-size: .9rem;
@@ -130,13 +143,12 @@ svg { flex: none; display: block }
   font-size: .82rem;
   color: #adbfdf;
 }
-@media (hover: hover) {
-  .cta:hover { background: #0948c5; transform: translateY(-2px) }
-  .more:hover svg, .category:hover svg:last-child { transform: translateX(4px) }
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover { background: var(--action-hover) }
   .crumb:hover, .end nav a:hover { color: var(--accent) }
 }
 @media (max-width: 760px) {
-  :root { --pad: clamp(16px, 4.8vw, 32px); --gap: 12px }
+  :root { --pad: clamp(16px, 4.8vw, 32px); --gap: 12px; --card-radius: 20px }
   .word { font-size: 1.25rem }
   .crumb { margin: 6px 0 10px; font-size: .84rem }
   .cta { padding: 12px 15px; min-height: 46px }
@@ -147,6 +159,7 @@ svg { flex: none; display: block }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   *, *::before, *::after { transition: none !important; animation: none !important }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important }
   :is(.cta, .product, .category):is(:active, :hover),
   :is(.product, .more, .category):hover :is(img, svg:last-child) { transform: none !important }
 }

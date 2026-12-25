@@ -2,7 +2,7 @@
 <html lang="es" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Vista de demostración de SoftInfoTech.">
   <title>Mantenimiento Brisa · SoftInfoTech</title>
@@ -36,7 +36,7 @@
 </header>
 
 <main id="contenido" tabindex="-1">
-<article class="wrap detail-page">
+<article class="wrap detail-page" data-family="seguridad-vpn" style="--product-accent: var(--product-default)">
     <a class="crumb" data-back href="../index.html">← Volver a la demostración</a>
     <div class="detail">
       <div class="detail-heading"><p class="type-label">Plan anual</p>
@@ -54,16 +54,21 @@
       </label></fieldset>
 
         <div class="total" role="status" aria-atomic="true">
-          <p data-selection>No pudimos validar esta opción.</p>
+          <p data-selection><span data-selection-icon aria-hidden="true"></span><span data-selection-label>No pudimos validar esta opción.</span></p>
           <p class="muted" data-breakdown hidden></p>
           <p data-total-row hidden>Total de referencia <strong data-total></strong></p>
         </div>
+
+
       </div>
     </div>
-    <div class="details-info"><section><h2>Compatibilidad y activación</h2><p>Plataformas, requisitos y método de activación por confirmar.</p></section>
-<section><h2>Condiciones de licencia</h2><p>Derecho de uso, cobertura, vigencia y cambios de equipo por verificar según la opción.</p></section>
-<section><h2>Entrega y respaldo</h2><p>Canal, plazos de entrega y alcance de la asistencia por confirmar.</p></section>
-<section><h2>Vendedor y condiciones</h2><p>La ficha ilustra cómo se presentan las condiciones y el precio de referencia.</p></section></div>
+    <section class="details-info" aria-labelledby="detalles-titulo">
+      <h2 id="detalles-titulo">Detalles y condiciones</h2>
+      <details><summary>Compatibilidad y activación</summary><p>Plataformas, requisitos y método de activación por confirmar.</p></details>
+<details><summary>Condiciones de licencia</summary><p>Derecho de uso, cobertura, vigencia y cambios de equipo por verificar según la opción.</p></details>
+<details><summary>Entrega y respaldo</summary><p>Canal, plazos de entrega y alcance de la asistencia por confirmar.</p></details>
+<details><summary>Vendedor y condiciones</summary><p>La ficha ilustra cómo se presentan las condiciones y el precio de referencia.</p></details>
+    </section>
 
   </article>
 </main>
@@ -74,5 +79,6 @@
 
 <script type="application/json" id="variant-data">{"revision":"referencia-1","mode":"demo","registered":2,"variants":[{"product_id":"plan","product_name":"Mantenimiento Brisa","variant_id":"plan.individual","variant_slug":"individual","variant_label":"Individual","unit_price_minor":800,"offer_type":"license","unit_label":"plan","category":"seguridad-vpn","path":"demostracion/plan/index.html","devices_per_unit":1,"term_label":"1 año","currency":"USD","catalog_revision":"referencia-1","offer_status":"enabled","availability":"available","compatibility":"compatible","max_quantity":2,"discount_minor":0,"evidence":{"rights":true,"delivery":true,"support":true,"authorization":true,"privacy":true,"indexing":true}},{"product_id":"plan","product_name":"Mantenimiento Brisa","variant_id":"plan.grupo","variant_slug":"grupo","variant_label":"Grupo","unit_price_minor":1100,"offer_type":"license","unit_label":"plan","category":"seguridad-vpn","path":"demostracion/plan/index.html","devices_per_unit":3,"term_label":"1 año","currency":"USD","catalog_revision":"referencia-1","offer_status":"enabled","availability":"available","compatibility":"compatible","max_quantity":2,"discount_minor":0,"evidence":{"rights":true,"delivery":true,"support":true,"authorization":true,"privacy":true,"indexing":true}}]}</script>
 <script defer src="../../media/variants.js"></script>
+<script defer src="../../media/storefront-motion.js"></script>
 </body>
 </html>

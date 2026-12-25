@@ -2,7 +2,7 @@
 <html lang="es" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Vista de demostración de SoftInfoTech.">
   <title>Revisión de ejemplo · SoftInfoTech</title>
@@ -36,7 +36,7 @@
 </header>
 
 <main id="contenido" tabindex="-1">
-<article class="wrap detail-page">
+<article class="wrap detail-page" data-family="similitud-ia" style="--product-accent: var(--product-default)">
     <a class="crumb" data-back href="../index.html">← Volver a la demostración</a>
     <div class="detail">
       <div class="detail-heading"><p class="type-label">Revisión por documento</p>
@@ -50,17 +50,21 @@
       </label></fieldset>
 
         <div class="total" role="status" aria-atomic="true">
-          <p data-selection>No pudimos validar esta opción.</p>
+          <p data-selection><span data-selection-icon aria-hidden="true"></span><span data-selection-label>No pudimos validar esta opción.</span></p>
           <p class="muted" data-breakdown hidden></p>
           <p data-total-row hidden>Total de referencia <strong data-total></strong></p>
         </div>
+        <p class="restriction" id="privacidad-aviso"><strong>Privacidad.</strong> Confirma el tratamiento de tu archivo antes de pagar. Evita adjuntar documentos o claves en el primer mensaje.</p>
+
       </div>
     </div>
-    <div class="details-info"><section><h2>Alcance</h2><p>Una unidad corresponde a un documento. Este ejemplo usa contenido ficticio.</p></section>
-<section><h2>Precio y entrega</h2><p>El total ilustra una sola revisión. Los formatos, el canal y los plazos reales requieren validación.</p></section>
-<section><h2>Interpretación</h2><p>La frase «El huerto recibe luz por la mañana» coincide con una fuente de muestra. Revisa la cita y su contexto antes de interpretar la coincidencia.</p></section>
-<section><h2>Privacidad</h2><p>La finalidad, indexación, conservación y eliminación deben verificarse antes de habilitar una revisión.</p></section>
-<section><h2>Consulta</h2><p>No adjuntes tu archivo ni compartas contraseñas.</p></section></div>
+    <section class="details-info" aria-labelledby="detalles-titulo">
+      <h2 id="detalles-titulo">Detalles y condiciones</h2>
+      <details><summary>Alcance del informe</summary><p>Una unidad corresponde a un documento. Este ejemplo usa contenido ficticio.</p></details>
+<details><summary>Entrega y formatos</summary><p>Confirma el plazo, el formato y el canal de entrega antes de continuar.</p></details>
+<details><summary>Ejemplo de interpretación</summary><p>La frase «El huerto recibe luz por la mañana» coincide con una fuente de muestra. Revisa la cita y su contexto antes de interpretar la coincidencia.</p></details>
+<details><summary>Privacidad de los documentos</summary><p>Consulta cómo se indexará, conservará y eliminará el archivo antes de compartirlo.</p></details>
+    </section>
 
   </article>
 </main>
@@ -71,5 +75,6 @@
 
 <script type="application/json" id="variant-data">{"revision":"referencia-1","mode":"demo","registered":1,"variants":[{"product_id":"revision","product_name":"Revisión de ejemplo","variant_id":"revision.coincidencia","variant_slug":"coincidencia","variant_label":"Coincidencia","unit_price_minor":300,"offer_type":"review","unit_label":"documento","category":"similitud-ia","path":"demostracion/revision/index.html","devices_per_unit":null,"term_label":null,"currency":"USD","catalog_revision":"referencia-1","offer_status":"enabled","availability":"available","compatibility":"compatible","max_quantity":2,"discount_minor":0,"evidence":{"rights":true,"delivery":true,"support":true,"authorization":true,"privacy":true,"indexing":true}}]}</script>
 <script defer src="../../media/variants.js"></script>
+<script defer src="../../media/storefront-motion.js"></script>
 </body>
 </html>

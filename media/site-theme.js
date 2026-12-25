@@ -27,6 +27,16 @@
   }
   mode = load();
   render();
+  if (document.referrer) {
+    const previous = new URL(document.referrer);
+    const base = new URL('.', previous).pathname;
+    const destination = location.pathname.slice(base.length);
+    if (previous.origin === location.origin && location.pathname.startsWith(base) &&
+        (previous.pathname === base || previous.pathname === base + 'index.html') &&
+        /^(catalogo|demostracion)\/index\.html$/.test(destination)) {
+      root.dataset.fromHome = '';
+    }
+  }
   if (system.addEventListener) system.addEventListener('change', render);
   else if (system.addListener) system.addListener(render);
   window.addEventListener('storage', event => { if (event.key === key) { mode = load(); render(); } });
@@ -41,7 +51,8 @@
       picker.open = false;
       summary.focus();
       if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.startViewTransition(render);
+        const transition = document.startViewTransition(render);
+        transition.ready.catch(() => {});
       } else {
         render();
       }

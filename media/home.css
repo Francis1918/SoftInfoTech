@@ -1,7 +1,10 @@
 .hero {
   display: grid;
   align-items: center;
-  background: var(--soft);
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  --muted: var(--hero-muted);
+  --focus: var(--hero-focus);
   border-bottom: 1px solid var(--line);
 }
 .hero-inner {
@@ -18,25 +21,49 @@
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px }
 .hero-actions .cta { min-height: 48px }
+.hero-actions .secondary { background: transparent; color: var(--hero-ink); border-color: var(--hero-muted) }
 .hero .hero-note { font-size: .875rem }
 .hero-visual {
   position: relative;
   aspect-ratio: 853 / 504;
   overflow: hidden;
-  border-radius: 16px;
-  background: var(--card);
+  isolation: isolate;
+  border-radius: var(--card-radius);
+  background: var(--hero-bg);
   box-shadow: var(--shadow);
 }
-.hero-visual img {
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(115deg, transparent 43%, #ffffff2b 50%, transparent 57%);
+}
+.hero-visual::after { animation: hero-reflection 950ms var(--ease) both }
+@media (min-width: 821px) {
+  .hero-art { animation: hero-settle 800ms var(--ease) both }
+}
+:active-view-transition .hero-art, :active-view-transition .hero-visual::after { animation: none }
+@keyframes hero-settle {
+  from { transform: scale(1.035) }
+  to { transform: scale(1) }
+}
+@keyframes hero-reflection {
+  0% { opacity: 0; transform: translateX(-70%) }
+  40% { opacity: .6 }
+  100% { opacity: 0; transform: translateX(70%) }
+}
+.hero-art {
   position: absolute;
   top: -13.89%;
   right: 0;
   width: 180.07%;
-  max-width: none;
-  height: auto;
+  aspect-ratio: 3 / 2;
+  background: url("home-day.png") center / cover no-repeat;
+  transform-origin: 71% 27%;
 }
-.art-night, [data-theme="dark"] .art-day { display: none }
-[data-theme="dark"] .art-night { display: block }
+[data-theme="dark"] .hero-art { background-image: url("home-night.png") }
 .home-section { padding-block: 48px 16px }
 .home-section > h2, .home-support h2 { margin-bottom: 24px }
 .category-list {

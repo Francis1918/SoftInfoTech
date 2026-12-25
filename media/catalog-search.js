@@ -8,10 +8,8 @@
   const suggestions = panel.querySelector('ul');
   const listing = document.querySelector('[data-listing]');
   const cards = [...document.querySelectorAll('[data-product]')];
-  const params = new URL(location.href).searchParams;
   const clean = value => (value ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 80);
   const fold = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-  const query = clean(params.get('q'));
   const aliases = {
     windows: 'sistema operativo microsoft',
     office: 'ofimatica microsoft office project visio',
@@ -39,13 +37,29 @@
   const catalog = new URL(data.catalog, location.href);
   const storageKey = 'softinfotech-origin:' + catalog.pathname;
   const families = new Set(items.map(item => item.category));
-  const category = listing?.dataset.family || (families.has(params.get('categoria')) ? params.get('categoria') : '');
+  const defaultFamily = listing?.dataset.family ?? '';
+  const filters = [...document.querySelectorAll('[data-category]')];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let state = readState();
+  let filterAnimation;
 
-  function catalogUrl(term, family) {
-    const url = new URL(catalog);
+  function readState(url = new URL(location.href), fallback = defaultFamily) {
+    const family = url.searchParams.get('categoria');
+    return {
+      query: clean(url.searchParams.get('q')),
+      category: families.has(family) ? family : family === null ? fallback : '',
+    };
+  }
+
+  function catalogUrl(term, family, context = catalog, fallback = '') {
+    const url = new URL(context.pathname, context);
     if (term) url.searchParams.set('q', term);
-    if (families.has(family)) url.searchParams.set('categoria', family);
+    if (family !== fallback) url.searchParams.set('categoria', families.has(family) ? family : '');
     return url;
+  }
+
+  function listingUrl(query, family) {
+    return catalogUrl(query, family, new URL(location.href), defaultFamily);
   }
 
   function matches(term, family = '') {
@@ -117,8 +131,9 @@
       const url = new URL(saved.from, catalog);
       const categoryPath = [...families].find(key => new URL(key + '/index.html', catalog).pathname === url.pathname);
       if (url.origin !== location.origin || (url.pathname !== catalog.pathname && !categoryPath)) return null;
-      if (categoryPath) url.search = '';
-      const from = categoryPath ? url : catalogUrl(clean(url.searchParams.get('q')), url.searchParams.get('categoria'));
+      const fallback = categoryPath || '';
+      const { query, category } = readState(url, fallback);
+      const from = catalogUrl(query, category, url, fallback);
       return { ...saved, from };
     } catch {
       return null;
@@ -138,45 +153,83 @@
     if (position.top < 0 || position.bottom > innerHeight) link.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   }
 
-  if (listing) {
+  function renderListing() {
+    const { query, category } = state;
     input.value = query;
     const result = listing.querySelector('[data-results]');
     const matched = new Set(matches(query.length >= 2 ? query : '', category).map(item => item.id));
     for (const card of cards) {
       card.hidden = !matched.has(card.dataset.product);
-      const link = card.querySelector('[data-detail]');
-      link.addEventListener('click', () => saveOrigin(
-        link, listing.dataset.family ? new URL(location.href) : catalogUrl(query, category), card.dataset.product
-      ));
     }
-    for (const filter of document.querySelectorAll('[data-category]')) {
+    for (const filter of filters) {
       const family = filter.dataset.category;
-      if (!listing.dataset.family || query) filter.href = catalogUrl(query, family).href;
+      filter.href = listingUrl(query, family).href;
       if (family === category) filter.setAttribute('aria-current', 'page');
+      else filter.removeAttribute('aria-current');
     }
-    listing.querySelector('[data-clear]').href = catalogUrl('', category).href;
-    listing.querySelector('[data-all]').href = catalogUrl(query, '').href;
-    listing.querySelector('.listing-actions').hidden = !query && !category;
-    const edit = listing.querySelector('[data-edit]');
-    if (edit) {
-      edit.hidden = !query;
-      edit.addEventListener('click', () => {
-        const toggle = document.querySelector('.search-toggle');
-        if (toggle.getClientRects().length && toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
-        input.focus();
-        input.select();
-      });
-    }
+    listing.querySelector('[data-clear]').href = listingUrl('', category).href;
+    listing.querySelector('.listing-actions').hidden = !query;
+    result.hidden = !query && !category;
+    result.textContent = matched.size + (matched.size === 1 ? ' resultado' : ' resultados');
+    const heading = document.querySelector('.listing h1');
+    heading.textContent = category ? filters.find(link => link.dataset.category === category).textContent : 'Catálogo';
     if (query) {
       result.hidden = false;
       result.textContent = query.length < 2 ? 'Escribe al menos dos caracteres para buscar.' :
         !matched.size ? 'No encontramos resultados' :
           matched.size + (matched.size === 1 ? ' resultado para «' : ' resultados para «') + query + '»';
       if (query.length >= 2 && !matched.size) {
-        document.querySelector('.listing h1').textContent = 'No encontramos resultados';
+        heading.textContent = 'No encontramos resultados';
         result.textContent = 'Prueba otro término para «' + query + '» o cambia de categoría.';
       }
     }
+  }
+
+  function changeListing(url, animate) {
+    if (url.href !== location.href) history.pushState(null, '', url);
+    state = readState();
+    renderListing();
+    if (animate && !reduceMotion.matches) {
+      filterAnimation?.cancel();
+      filterAnimation = document.querySelector('.listing .product-grid').animate(
+        [{ opacity: .68, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 250, easing: 'cubic-bezier(.2,.75,.25,1)' }
+      );
+    }
+  }
+
+  if (listing) {
+    renderListing();
+    for (const card of cards) {
+      const link = card.querySelector('[data-detail]');
+      link.addEventListener('click', () => saveOrigin(
+        link, listingUrl(state.query, state.category), card.dataset.product
+      ));
+    }
+    for (const link of [...filters, listing.querySelector('[data-clear]')]) {
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        changeListing(new URL(link.href), event.detail > 0);
+        if (link.hasAttribute('data-clear')) filters.find(filter => filter.dataset.category === state.category)?.focus();
+      });
+    }
+    listing.querySelector('[data-edit]').addEventListener('click', () => {
+      const toggle = document.querySelector('.search-toggle');
+      if (toggle.getClientRects().length && toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
+      input.focus();
+      input.select();
+    });
+    window.addEventListener('popstate', () => {
+      state = readState();
+      renderListing();
+      if (filters.includes(document.activeElement)) {
+        filters.find(filter => filter.dataset.category === state.category)?.focus({ preventScroll: true });
+      }
+    });
+    reduceMotion.addEventListener('change', () => {
+      if (reduceMotion.matches) filterAnimation?.cancel();
+    });
     window.addEventListener('pageshow', restore);
   }
 
@@ -191,7 +244,13 @@
   input.addEventListener('input', showSuggestions);
   form.addEventListener('submit', event => {
     event.preventDefault();
-    location.href = catalogUrl(clean(input.value), category).href;
+    const term = clean(input.value);
+    if (listing) {
+      changeListing(listingUrl(term, state.category), false);
+      panel.hidden = true;
+    } else {
+      location.href = catalogUrl(term, state.category).href;
+    }
   });
   form.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !panel.hidden) {

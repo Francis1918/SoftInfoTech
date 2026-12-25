@@ -16,8 +16,30 @@ CATEGORIES = {
     "similitud-ia": "Revisión de documentos",
 }
 REVISION = "referencia-1"
+PRODUCT_ACCENTS = {
+    "windows-11-enterprise": "#69A8FF", "windows-10-ltsc": "#7CAADE",
+    "windows-11-home": "#67C5FF", "windows-10-home": "#31BDE0",
+    "windows-10-pro": "#9B73EB", "windows-11-pro": "#3086FF",
+    "project-2019": "#3BB579", "project-2021": "#2AC688",
+    "visio-2019": "#526DCA", "visio-2021": "#438EF0",
+    "office-2024": "#C050CE", "office-2021": "#F46732",
+    "office-2019": "#E77B60", "office-2016": "#E7A030", "office-2013": "#D77939",
+    "ccleaner-pro": "#FA6554", "avast-ultimate": "#FF842B", "avast-secureline": "#16C483",
+    "turnitin": "#18B7CA", "drillbit": "#2EBDFF", "ithenticate": "#478CCD",
+}
+ART_SIZE = {
+    "turnitin": (920, 480),
+    "office-2013": (657, 920), "office-2021": (657, 920),
+    **dict.fromkeys((
+        "avast-secureline", "avast-ultimate", "office-2016", "office-2019",
+        "windows-10-home", "windows-10-ltsc", "windows-10-pro", "windows-11-home", "windows-11-pro",
+    ), (841, 920)),
+}
+# 202-555-0110 pertenece al rango de números ficticios. Solo se utiliza para comprobar la URL.
+PREVIEW_CHANNEL = {"mode": "preview", "destination": "https://wa.me/12025550110"}
 MENU = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>'
 SEARCH = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>'
+WHATSAPP = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.9l1-3.5a8.6 8.6 0 1 1 3 2.8L4 19.9Z"/><path d="M9 8.9c-.7.8.1 2.5 1.5 3.9 1.3 1.3 3 2 3.8 1.3l.8-.8-2.1-1.2-.7.7c-1.2-.6-1.9-1.3-2.4-2.4l.7-.7-1-1.9-.6 1.1Z"/></svg>'
 THEME = '''<details class="theme-picker">
       <summary aria-label="Cambiar tema" title="Cambiar tema">
         <svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2 1.4 1.4M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
@@ -60,6 +82,7 @@ def load_reference():
     assert len(rows) == 30 and len({row["path"] for row in rows}) == 21
     assert {row["audit_ref"] for row in rows} == {f"V{i:02d}" for i in range(1, 31)}
     assert len({row["variant_id"] for row in rows}) == 30
+    assert set(PRODUCT_ACCENTS) == {row["product_id"] for row in rows}
     for row in rows:
         product, slug, category = (row[key] for key in ("product_id", "variant_slug", "category"))
         assert all(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", item) for item in (product, slug))
@@ -104,9 +127,16 @@ def money(amount):
     return f"{amount // 100},{amount % 100:02} USD"
 
 
-def image(path, product):
+def image(path, product, lazy=False):
     src = relative(path, f"media/{product}.webp")
-    return f'<img src="{src}" alt="" width="600" height="600">'
+    width, height = ART_SIZE.get(product, (920, 920))
+    loading = ' loading="lazy"' if lazy else ""
+    return f'<img src="{src}" alt="" width="{width}" height="{height}" decoding="async"{loading}>'
+
+
+def product_theme(row):
+    accent = PRODUCT_ACCENTS.get(row["product_id"], "var(--product-default)")
+    return f'data-family="{row["category"]}" style="--product-accent: {accent}"'
 
 
 def brand(path):
@@ -150,7 +180,7 @@ def page(path, title, content, mode, index=None, config=None, home=False):
         navigation = f'''<button type="button" class="mobile-trigger menu-toggle" aria-label="Menú" aria-expanded="false" aria-controls="principal">{MENU}</button>
     <nav id="principal" aria-label="Principal">{nav(path)}</nav>
     {finder(path, mode)}'''
-    label = '<p class="fixture-notice">Datos de prueba locales · Canal simulado</p>' if simulated else ""
+    label = '<p class="fixture-notice" id="aviso-simulacion"><span aria-hidden="true">ⓘ</span> Vista de prueba · Borradores locales y precios de referencia</p>' if simulated else ""
     css = '<link rel="stylesheet" href="' + asset("home.css") + '">' if home else ""
     index_data = (
         json_tag("search-data", {"catalog": relative(path, CATALOG), "items": index})
@@ -165,7 +195,7 @@ def page(path, title, content, mode, index=None, config=None, home=False):
 <html lang="es" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Vista de demostración de SoftInfoTech.">
   <title>{escape(title)} · SoftInfoTech</title>
@@ -197,6 +227,7 @@ def page(path, title, content, mode, index=None, config=None, home=False):
 </div></footer>
 {index_data}
 {options}
+<script defer src="{asset("storefront-motion.js")}"></script>
 </body>
 </html>
 '''
@@ -227,7 +258,7 @@ def home_page(rows, mode):
         actions = f'<a class="cta" href="{CATALOG}">Ver catálogo</a><a class="cta secondary" href="#borrador-general">Consultar por WhatsApp</a>'
         note = '<p class="hero-note">En tu primer mensaje, evita enviar contraseñas, claves o documentos.</p>'
         featured_ids = {"windows-11-pro", "office-2021", "avast-ultimate"}
-        featured = "".join(card("index.html", product, mode, heading="h3") for product in groups(rows)
+        featured = "".join(card("index.html", product, mode, heading="h3", lazy=True) for product in groups(rows)
                            if product[0]["product_id"] in featured_ids)
         below = f'''<section class="wrap home-section"><h2>Categorías</h2>{categories("index.html", rows)}</section>
   <section class="wrap home-section"><h2>Productos destacados</h2><div class="product-grid">{featured}</div></section>
@@ -245,15 +276,14 @@ def home_page(rows, mode):
       <div class="hero-actions">{actions}</div>
       {note}
     </div>
-    <div class="hero-visual"><img class="art-day" src="media/home-day.png" width="1536" height="1024" alt="">
-      <img class="art-night" src="media/home-night.png" width="1536" height="1024" alt=""></div>
+    <div class="hero-visual" aria-hidden="true"><div class="hero-art"></div></div>
   </div>
 </section>
 {below}'''
     return page("index.html", title, content, mode, search_index("index.html", rows, mode), home=True)
 
 
-def caption(row):
+def caption(row, review_unit=True):
     label = row["variant_label"]
     devices = row.get("devices_per_unit")
     term = row.get("term_label")
@@ -261,7 +291,7 @@ def caption(row):
         label += f" · {devices} " + ("dispositivo" if devices == 1 else "dispositivos")
     if term and term not in label:
         label += f" · {term}"
-    if row["unit_label"] == "documento":
+    if review_unit and row["unit_label"] == "documento":
         label += " · 1 documento"
     return label
 
@@ -277,10 +307,13 @@ def detail_link(path, variants):
     return target + ("?" + urlencode({"variante": variants[0]["variant_slug"]}) if len(variants) == 1 else "")
 
 
-def card(path, product, mode, heading="h2"):
+def card(path, product, mode, heading="h2", lazy=False, hidden=False):
     row = product[0]
     demo = mode == "demo"
+    review = row["offer_type"] == "review"
     lines = "".join(
+        f'<li class="review-price"><span>{escape(caption(variant, review_unit=False))}</span>'
+        f'<strong>{money(variant["unit_price_minor"])}</strong></li>' if review else
         f'<li><span>{escape(caption(variant))}</span>'
         f'<strong>{money(variant["unit_price_minor"])} <small>por {variant["unit_label"]}</small></strong></li>'
         for variant in product
@@ -288,14 +321,13 @@ def card(path, product, mode, heading="h2"):
     action = "Ver ejemplo ficticio" if demo else "Ver opciones" if len(product) > 1 else "Ver detalle"
     art = (
         f'<div class="card-art demo-art {row["product_id"]}" aria-hidden="true"></div>'
-        if demo else f'<div class="card-art">{image(path, row["product_id"])}</div>'
+        if demo else f'<div class="card-art product-art">{image(path, row["product_id"], lazy)}</div>'
     )
-    return f'''<article class="product-card" data-product="{row["product_id"]}">
+    return f'''<article class="product-card" data-product="{row["product_id"]}" {product_theme(row)}{' hidden' if hidden else ''}>
     {art}
     <div class="card-content">
       <p class="type-label">{offer_type(row)}</p><{heading}>{escape(row["product_name"])}</{heading}>
       <ul class="variant-prices">{lines}</ul>
-      <p class="card-state">{"Ejemplo ficticio" if demo else "Disponibilidad simulada"}</p>
       <a class="more" data-detail href="{escape(detail_link(path, product))}" aria-label="{action}: {escape(row["product_name"])}">{action} <span aria-hidden="true">→</span></a>
     </div>
   </article>'''
@@ -319,25 +351,34 @@ def listing(path, rows, mode, family=None):
     demo = mode == "demo"
     title = "Demostración" if demo else CATEGORIES[family] if family else "Catálogo"
     description = "Contenido ilustrativo con datos ficticios." if demo else "Explora las opciones y sus precios de referencia en USD."
-    products = [product for product in groups(rows) if not family or product[0]["category"] == family]
-    cards = "\n".join(card(path, product, mode) for product in products)
+    products = groups(rows)
+    prioritized = {
+        product[0]["product_id"]
+        for product in [product for product in products if not family or product[0]["category"] == family][:3]
+    }
+    cards = "\n".join(
+        card(path, product, mode, lazy=product[0]["product_id"] not in prioritized,
+             hidden=bool(family and product[0]["category"] != family))
+        for product in products
+    )
     filters = ""
     if demo:
         filters = f'<a class="crumb" href="{relative(path, "index.html")}">← Volver al inicio</a>'
     else:
         all_url = relative(path, CATALOG)
-        links = [f'<a data-category="" href="{all_url}">Todo el catálogo</a>']
+        selected = ' aria-current="page"' if not family else ''
+        links = [f'<a data-category="" href="{all_url}"{selected}>Todo el catálogo</a>']
         available = {row["category"] for row in rows}
         for key, label in CATEGORIES.items():
             if key in available:
                 href = relative(path, f"catalogo/{key}/index.html")
-                links.append(f'<a data-category="{key}" href="{href}">{label}</a>')
+                selected = ' aria-current="page"' if key == family else ''
+                links.append(f'<a data-category="{key}" href="{href}"{selected}>{label}</a>')
         filters = f'''<nav class="filters" aria-label="Categorías">{"".join(links)}</nav>
     <div class="listing-state" data-listing data-family="{family or ""}">
       <p data-results role="status" hidden></p>
       <div class="listing-actions" hidden><button type="button" class="more" data-edit>Editar búsqueda</button>
-        <a class="more" data-clear href="{all_url}">Limpiar búsqueda</a>
-        <a class="more" data-all href="{all_url}">Todas las categorías</a></div>
+        <a class="more" data-clear href="{all_url}">Limpiar búsqueda</a></div>
     </div>
     <noscript><p>El catálogo puede recorrerse por categorías. Activa JavaScript para aplicar una búsqueda.</p></noscript>'''
     content = f'''<section class="wrap listing">
@@ -379,64 +420,95 @@ def detail(path, registered, rows, mode):
     legend = "Elige tu plan" if row["unit_label"] == "plan" else "Elige una opción"
     art = (
         f'<div class="detail-art demo-art {row["product_id"]}" aria-hidden="true"></div>'
-        if demo else f'<div class="detail-art">{image(path, row["product_id"])}</div>'
+        if demo else f'<div class="detail-art product-art">{image(path, row["product_id"])}</div>'
     )
-    status = "Contenido ilustrativo con datos ficticios." if demo else "Disponibilidad y condiciones simuladas."
-    box = ""
+    subtitle = '<p class="muted">Contenido ilustrativo con datos ficticios.</p>' if demo else ""
+    if not demo and row["unit_label"] == "licencia":
+        subtitle = '<p class="muted">La caja de la imagen es ilustrativa.</p>'
+    actions, draft = "", ""
     if not demo:
-        box = '''<div class="inquiry" hidden>
-        <p class="muted">Antes de continuar, revisa el alcance y las condiciones del ejemplo.</p>
-        <label class="confirm"><input type="checkbox" data-confirm> He revisado la selección y las condiciones de prueba.</label>
-        <button type="button" class="cta" data-draft>Preparar borrador local</button>
-        <div class="draft" data-draft-box hidden>
-          <label for="draft-text">Borrador editable de prueba</label>
+        actions = f'''<div class="purchase-slot" hidden>
+        <div class="purchase-bar">
+          <p class="dock-total" aria-hidden="true">Total de referencia <strong data-dock-total></strong></p>
+          <div class="purchase-buttons" aria-describedby="pedido-aviso{' privacidad-aviso' if review else ''}">
+            <button type="button" class="cta" data-intent="buy" disabled>Comprar ahora</button>
+            <button type="button" class="cta secondary" data-intent="ask" disabled>{WHATSAPP} Consultar</button>
+          </div>
+          <p class="muted" id="pedido-aviso">Coordinamos el pedido por WhatsApp. No se realiza ningún cobro aquí.</p>
+          {'<p class="dock-privacy muted" aria-hidden="true">Confirma la privacidad antes de compartir tu archivo.</p>' if review else ''}
+        </div>
+      </div>'''
+        draft = '''<dialog class="draft" aria-labelledby="draft-title" aria-describedby="draft-note">
+          <div class="draft-head"><h2 id="draft-title">Borrador local</h2>
+            <button type="button" class="draft-close" aria-label="Cerrar borrador" data-close-draft>×</button>
+          </div>
+          <p class="muted" id="draft-note">Tu borrador se queda en esta página. Comparte únicamente la información necesaria.</p>
+          <label for="draft-text">Mensaje editable</label>
           <textarea id="draft-text" rows="5" spellcheck="false"></textarea>
-          <p class="muted">Este texto se queda en esta página.</p>
-        </div></div>'''
+        </dialog>'''
+    restriction = ""
     if review:
-        example = "La frase «El huerto recibe luz por la mañana» coincide con una fuente de muestra. Revisa la cita y su contexto antes de interpretar la coincidencia."
+        restriction = '<p class="restriction" id="privacidad-aviso"><strong>Privacidad.</strong> Confirma el tratamiento de tu archivo antes de pagar. Evita adjuntar documentos o claves en el primer mensaje.</p>'
+        scope = "Una unidad corresponde a un documento. Este ejemplo usa contenido ficticio." if demo else (
+            f"Una unidad corresponde a un documento. El informe incluye {row['variant_label'].replace('Similitud', 'similitud', 1)}."
+        )
         blocks = [
-            ("Alcance", "Una unidad corresponde a un documento. Este ejemplo usa contenido ficticio."),
-            ("Precio y entrega", "El total ilustra una sola revisión. Los formatos, el canal y los plazos reales requieren validación."),
-            ("Interpretación", example),
-            ("Privacidad", "La finalidad, indexación, conservación y eliminación deben verificarse antes de habilitar una revisión."),
-            ("Consulta", "No adjuntes tu archivo ni compartas contraseñas."),
+            ("Alcance del informe", scope),
+            ("Entrega y formatos", "Confirma el plazo, el formato y el canal de entrega antes de continuar."),
+            ("Privacidad de los documentos", "Consulta cómo se indexará, conservará y eliminará el archivo antes de compartirlo."),
         ]
+        if demo:
+            blocks.insert(2, ("Ejemplo de interpretación", "La frase «El huerto recibe luz por la mañana» coincide con una fuente de muestra. Revisa la cita y su contexto antes de interpretar la coincidencia."))
     else:
+        conditions = "Derecho de uso, cobertura, vigencia y cambios de equipo por verificar según la opción."
+        if row["category"] == "windows" and {"oem", "retail"} <= {option["variant_slug"] for option in registered}:
+            conditions = "OEM y Retail identifican las modalidades mostradas. Confirma las condiciones de activación, reinstalación y transferencia para la opción elegida."
         blocks = [
             ("Compatibilidad y activación", "Plataformas, requisitos y método de activación por confirmar."),
-            ("Condiciones de licencia", "Derecho de uso, cobertura, vigencia y cambios de equipo por verificar según la opción."),
+            ("Condiciones de licencia", conditions),
             ("Entrega y respaldo", "Canal, plazos de entrega y alcance de la asistencia por confirmar."),
-            ("Vendedor y condiciones", "Oferta en revisión documental. No disponible para pedidos." if not demo else
+            ("Vendedor y condiciones", "Confirma el vendedor y las condiciones aplicables antes de pagar." if not demo else
              "La ficha ilustra cómo se presentan las condiciones y el precio de referencia."),
         ]
-    info = "\n".join(f"<section><h2>{name}</h2><p>{text}</p></section>" for name, text in blocks)
+    info = "\n".join(f"<details><summary>{name}</summary><p>{text}</p></details>" for name, text in blocks)
     quantity = ""
     if not demo and any(variant["max_quantity"] > 1 for variant in active):
-        quantity = '''<label class="quantity" hidden>Cantidad
-          <input type="number" inputmode="numeric" min="1" step="1" value="1" disabled aria-describedby="quantity-error">
-        </label><p class="field-error" id="quantity-error" hidden></p>'''
-    content = f'''<article class="wrap detail-page">
+        quantity = '''<div class="quantity" hidden>
+          <label for="quantity">Cantidad</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="Disminuir cantidad" disabled>−</button>
+            <input id="quantity" type="number" inputmode="numeric" min="1" step="1" value="1" disabled aria-describedby="quantity-error">
+            <button type="button" data-step="1" aria-label="Aumentar cantidad" disabled>+</button>
+          </div>
+        </div><p class="field-error" id="quantity-error" hidden></p>'''
+    content = f'''<article class="wrap detail-page" {product_theme(row)}>
     <a class="crumb" data-back href="{back}">← {back_label}</a>
     <div class="detail">
       <div class="detail-heading"><p class="type-label">{offer_type(row)}</p>
-        <h1>{escape(row["product_name"])}</h1><p class="muted">{status}</p>
+        <h1>{escape(row["product_name"])}</h1>{subtitle}
       </div>
       {art}
       <div class="detail-options">
         <fieldset class="variant-picker"><legend>{legend}</legend>{radios}</fieldset>
         {quantity}
         <div class="total" role="status" aria-atomic="true">
-          <p data-selection>No pudimos validar esta opción.</p>
+          <p data-selection><span data-selection-icon aria-hidden="true"></span><span data-selection-label>No pudimos validar esta opción.</span></p>
           <p class="muted" data-breakdown hidden></p>
           <p data-total-row hidden>Total de referencia <strong data-total></strong></p>
         </div>
+        {restriction}
+        {actions}
       </div>
     </div>
-    <div class="details-info">{info}</div>
-    {box}
+    <section class="details-info" aria-labelledby="detalles-titulo">
+      <h2 id="detalles-titulo">Detalles y condiciones</h2>
+      {info}
+    </section>
+    {draft}
   </article>'''
     config = {"revision": REVISION, "mode": mode, "registered": len(registered), "variants": active}
+    if not demo:
+        config["channel"] = PREVIEW_CHANNEL
     return page(path, row["product_name"], content, mode, search_index(path, rows, mode), config)
 
 
