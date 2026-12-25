@@ -1,5 +1,26 @@
 # Resultado de integración de SoftInfoTech
 
+## Qué enlace abrir para revisar tus productos
+
+**Empieza por el catálogo completo de revisión.** Muestra tus **21 productos y servicios con sus 30 variantes y precios de referencia**. La categoría **Revisión de documentos** agrupa Similitud e IA. [Abrir catálogo completo](http://127.0.0.1:8766/SoftInfoTech/pruebas-revision/catalogo/index.html)
+
+| Vista | Qué aparece |
+| --- | --- |
+| [Catálogo completo de revisión](http://127.0.0.1:8766/SoftInfoTech/pruebas-revision/catalogo/index.html) | Windows, Office, Project y Visio, Seguridad y VPN, y Revisión de documentos. |
+| [Similitud e IA](http://127.0.0.1:8766/SoftInfoTech/pruebas-revision/catalogo/similitud-ia/index.html) | Turnitin · Similitud + IA · **4,50 USD**. DrillBit · Similitud + IA · **3,75 USD**. iThenticate · Similitud · **2,00 USD**. |
+| [Catálogo de prueba de software](http://127.0.0.1:8766/SoftInfoTech/pruebas/catalogo/index.html) | Los 18 productos de software. Esta vista permite comprobar el modo B, que excluye la revisión de documentos según la especificación. |
+| [Portada predeterminada](http://127.0.0.1:8766/SoftInfoTech/index.html) | La presentación de SoftInfoTech y el acceso a tres ejemplos ficticios. Esta es la página que se abre al iniciar la vista previa y explica por qué viste una demo. |
+
+La vista previa anterior enlazaba primero a la portada predeterminada. Por eso, al abrir ese enlace, no aparecía el catálogo con tus productos. Si el servidor está detenido, ejecuta `python _local/preview.py --fixtures` en la terminal de WebStorm y abre el catálogo completo de la tabla.
+
+## Qué significa la validación
+
+La **validación funcional** fue comprobar en el navegador que el enlace, la opción marcada, el precio y el borrador coincidieran. Para verlo, abre Retail y confirma que muestra **15,00 USD**. Recarga y verifica que permanece en Retail. Luego elige OEM y comprueba que baja a **5,00 USD** y que se borra el borrador anterior. [Probar Windows 11 Pro](http://127.0.0.1:8766/SoftInfoTech/pruebas-revision/catalogo/windows/windows-11-pro/index.html?variante=retail)
+
+La **revisión visual** comprobó legibilidad, foco y distribución de tarjetas a distintos anchos, en temas claro y oscuro. La marca, la tipografía, las imágenes y los precios se conservaron. Los cambios más visibles están en el encuadre de portada, la separación de los precios por modalidad y el resumen de selección en la ficha. [Ver capturas de escritorio y móvil](#vista-previa-y-evidencias)
+
+Los importes de estas vistas son referencias. La confirmación de disponibilidad, autorización, condiciones y canal comercial queda pendiente.
+
 ## Rama y alcance
 
 Los cambios están en la copia local de WebStorm, en la rama `feature/rediseno-softinfotech`. La rama parte de `c51fedb2151a200f7b65b07518e6d2e1cb3e3bbc`. Frente a `38900995d95d2fec39be88f2e377410d36c571f9`, la base aporta las ilustraciones diurna y nocturna de portada y archivos de configuración de WebStorm. Las dos copias de `Chat-Implementacion (2).md` coinciden por SHA-256. Se usó la de la raíz.
@@ -30,7 +51,9 @@ El guion [verificar-navegador.js](_local/verificar-navegador.js) se ejecutó con
 
 ## Vista previa y evidencias
 
-- [Portada local](http://127.0.0.1:8766/SoftInfoTech/index.html)
+- [Catálogo completo con los productos de referencia](http://127.0.0.1:8766/SoftInfoTech/pruebas-revision/catalogo/index.html)
+- [Similitud e IA en la vista local](http://127.0.0.1:8766/SoftInfoTech/pruebas-revision/catalogo/similitud-ia/index.html)
+- [Portada predeterminada](http://127.0.0.1:8766/SoftInfoTech/index.html)
 - [Demostración local](http://127.0.0.1:8766/SoftInfoTech/demostracion/index.html)
 - [Windows 11 Pro Retail](http://127.0.0.1:8766/SoftInfoTech/pruebas/catalogo/windows/windows-11-pro/index.html?variante=retail)
 - [CCleaner para tres dispositivos](http://127.0.0.1:8766/SoftInfoTech/pruebas/catalogo/seguridad-vpn/ccleaner-pro/index.html?variante=3d-1a)
