@@ -21,7 +21,9 @@
   const position = controls.querySelector('[data-spot-position]');
   const announcement = controls.querySelector('[data-spot-announcement]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const images = new Map([[0, imageArea.querySelector('img')]]);
+  const compact = matchMedia('(max-width: 820px)');
+  const fullEffects = matchMedia('(hover: hover) and (pointer: fine)');
+  const images = new Map([[0, imageArea.querySelector('picture')]]);
   let desired = 0;
   let shown = 0;
   let layers = layerHosts.map(host => host.firstElementChild);
@@ -31,11 +33,16 @@
   function prepare(index) {
     if (!images.has(index)) {
       const slide = slides[index];
+      const picture = document.createElement('picture');
+      const source = document.createElement('source');
+      source.media = compact.media;
+      source.srcset = slide.compactImage ?? 'media/destacados/' + slide.id + '.webp';
       const image = new Image(slide.width, slide.height);
       image.alt = '';
       image.decoding = 'async';
+      picture.append(source, image);
       image.src = slide.image;
-      images.set(index, image);
+      images.set(index, picture);
     }
     return images.get(index);
   }
@@ -73,29 +80,34 @@
       return;
     }
 
-    const { index, image, instant } = pending;
+    const { index, picture, instant } = pending;
     pending = undefined;
     const previous = layers;
     layers = layerHosts.map((host, i) => {
       const layer = document.createElement('div');
       layer.className = previous[i].className;
       layer.style.setProperty('--spot-accent', slides[index].accent);
-      if (i === 1) layer.append(previous[i].querySelector('.showcase-glow').cloneNode(), image);
+      if (i === 1) layer.append(previous[i].querySelector('.showcase-glow').cloneNode(), picture);
       host.append(layer);
       return layer;
     });
     imageArea.removeAttribute('data-intro');
     updateCopy(index);
-    if (instant || !image.animate) {
+    if (instant || !picture.animate) {
       previous.forEach(layer => layer.remove());
       advance();
       return;
     }
 
-    const timing = { duration: 400, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'both' };
-    const effects = layers.map(layer => layer.animate([{ opacity: 0 }, { opacity: 1 }], timing));
-    // The opaque backdrop stays underneath its replacement. The art and glow fade as one.
-    effects.push(previous[1].animate([{ opacity: 1 }, { opacity: 0 }], timing));
+    const timing = { duration: fullEffects.matches ? 400 : 170, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'both' };
+    let effects;
+    if (fullEffects.matches) {
+      effects = layers.map(layer => layer.animate([{ opacity: 0 }, { opacity: 1 }], timing));
+      effects.push(previous[1].animate([{ opacity: 1 }, { opacity: 0 }], timing));
+    } else {
+      previous.forEach(layer => layer.remove());
+      effects = [layers[1].animate([{ opacity: .75 }, { opacity: 1 }], timing)];
+    }
     const current = fade = { previous, effects };
     Promise.allSettled(effects.map(effect => effect.finished)).then(() => {
       if (fade !== current) return;
@@ -113,8 +125,9 @@
       return;
     }
     showcase.setAttribute('data-changing', '');
-    const image = prepare(desired);
-    const request = pending = { index: desired, image, instant: keyboard || reduced.matches, ready: false };
+    const picture = prepare(desired);
+    const image = picture.querySelector('img');
+    const request = pending = { index: desired, picture, instant: keyboard || reduced.matches, ready: false };
     if (!reduced.matches) {
       (image.decode?.() ?? Promise.resolve()).catch(() => {
         if (image.naturalWidth) return;

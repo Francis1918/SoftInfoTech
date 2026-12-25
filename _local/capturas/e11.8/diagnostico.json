@@ -1,0 +1,1145 @@
+{
+  "browser": "159.0.4402.78",
+  "summary": [
+    {
+      "width": 390,
+      "version": "base",
+      "p95": 42.5,
+      "max": 866.7,
+      "tasks": 10,
+      "parallax": false
+    },
+    {
+      "width": 390,
+      "version": "fundido",
+      "p95": 42.5,
+      "max": 945.5,
+      "tasks": 9,
+      "parallax": false
+    },
+    {
+      "width": 390,
+      "version": "decodificacion",
+      "p95": 102.9,
+      "max": 715.1,
+      "tasks": 8,
+      "parallax": false
+    },
+    {
+      "width": 390,
+      "version": "tamano",
+      "p95": 36.3,
+      "max": 539.3,
+      "tasks": 11,
+      "parallax": false
+    },
+    {
+      "width": 390,
+      "version": "desenfoque",
+      "p95": 206.1,
+      "max": 575.8,
+      "tasks": 9,
+      "parallax": false
+    }
+  ],
+  "result": [
+    {
+      "width": 390,
+      "run": 1,
+      "version": "base",
+      "frames": 87,
+      "p95": 42.5,
+      "longestFrame": 163.6,
+      "shift": 0,
+      "shiftWithInput": 0.0325,
+      "longTasks": [
+        {
+          "ms": 2387,
+          "duringExercise": false
+        },
+        {
+          "ms": 69,
+          "duringExercise": false
+        },
+        {
+          "ms": 98,
+          "duringExercise": false
+        },
+        {
+          "ms": 80,
+          "duringExercise": false
+        },
+        {
+          "ms": 53,
+          "duringExercise": true
+        },
+        {
+          "ms": 106,
+          "duringExercise": true
+        },
+        {
+          "ms": 177,
+          "duringExercise": true
+        },
+        {
+          "ms": 60,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 3284,
+      "fades": 6,
+      "decoding": [
+        153.79999999701977,
+        186.20000000298023
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 580,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 5357,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 7311,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 1,
+      "version": "fundido",
+      "frames": 4,
+      "p95": 945.5,
+      "longestFrame": 945.5,
+      "shift": 0.0133,
+      "shiftWithInput": 0.0147,
+      "longTasks": [
+        {
+          "ms": 84,
+          "duringExercise": false
+        },
+        {
+          "ms": 54,
+          "duringExercise": false
+        },
+        {
+          "ms": 58,
+          "duringExercise": false
+        },
+        {
+          "ms": 532,
+          "duringExercise": false
+        },
+        {
+          "ms": 56,
+          "duringExercise": false
+        },
+        {
+          "ms": 769,
+          "duringExercise": false
+        },
+        {
+          "ms": 68,
+          "duringExercise": false
+        },
+        {
+          "ms": 58,
+          "duringExercise": true
+        },
+        {
+          "ms": 60,
+          "duringExercise": true
+        },
+        {
+          "ms": 91,
+          "duringExercise": true
+        },
+        {
+          "ms": 102,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 1384,
+      "fades": 6,
+      "decoding": [
+        163.59999999403954,
+        171.70000000298023
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 254,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 5048,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 7094,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 1,
+      "version": "decodificacion",
+      "frames": 93,
+      "p95": 30.3,
+      "longestFrame": 278.7,
+      "shift": 0.0133,
+      "shiftWithInput": 0.0136,
+      "longTasks": [
+        {
+          "ms": 75,
+          "duringExercise": false
+        },
+        {
+          "ms": 80,
+          "duringExercise": false
+        },
+        {
+          "ms": 90,
+          "duringExercise": false
+        },
+        {
+          "ms": 265,
+          "duringExercise": false
+        },
+        {
+          "ms": 143,
+          "duringExercise": false
+        },
+        {
+          "ms": 153,
+          "duringExercise": false
+        },
+        {
+          "ms": 89,
+          "duringExercise": false
+        },
+        {
+          "ms": 84,
+          "duringExercise": false
+        },
+        {
+          "ms": 53,
+          "duringExercise": false
+        },
+        {
+          "ms": 88,
+          "duringExercise": true
+        },
+        {
+          "ms": 200,
+          "duringExercise": true
+        },
+        {
+          "ms": 70,
+          "duringExercise": true
+        },
+        {
+          "ms": 355,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 1524,
+      "fades": 6,
+      "decoding": [],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 532,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 4312,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 6366,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 1,
+      "version": "tamano",
+      "frames": 65,
+      "p95": 30.3,
+      "longestFrame": 430.3,
+      "shift": 0,
+      "shiftWithInput": 0.0269,
+      "longTasks": [
+        {
+          "ms": 69,
+          "duringExercise": false
+        },
+        {
+          "ms": 66,
+          "duringExercise": false
+        },
+        {
+          "ms": 166,
+          "duringExercise": false
+        },
+        {
+          "ms": 879,
+          "duringExercise": false
+        },
+        {
+          "ms": 228,
+          "duringExercise": false
+        },
+        {
+          "ms": 67,
+          "duringExercise": false
+        },
+        {
+          "ms": 68,
+          "duringExercise": false
+        },
+        {
+          "ms": 86,
+          "duringExercise": false
+        },
+        {
+          "ms": 66,
+          "duringExercise": true
+        },
+        {
+          "ms": 68,
+          "duringExercise": true
+        },
+        {
+          "ms": 118,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 2064,
+      "fades": 6,
+      "decoding": [
+        127,
+        127.29999999701977
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 428,
+          "bytes": 42646
+        },
+        {
+          "file": "destacados/office-2024.webp",
+          "start": 4573,
+          "bytes": 18938
+        },
+        {
+          "file": "destacados/avast-ultimate.webp",
+          "start": 6329,
+          "bytes": 19812
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 1,
+      "version": "desenfoque",
+      "frames": 36,
+      "p95": 206.1,
+      "longestFrame": 285,
+      "shift": 0,
+      "shiftWithInput": 0.0278,
+      "longTasks": [
+        {
+          "ms": 1739,
+          "duringExercise": false
+        },
+        {
+          "ms": 95,
+          "duringExercise": false
+        },
+        {
+          "ms": 67,
+          "duringExercise": false
+        },
+        {
+          "ms": 108,
+          "duringExercise": false
+        },
+        {
+          "ms": 52,
+          "duringExercise": false
+        },
+        {
+          "ms": 140,
+          "duringExercise": false
+        },
+        {
+          "ms": 196,
+          "duringExercise": true
+        },
+        {
+          "ms": 64,
+          "duringExercise": true
+        },
+        {
+          "ms": 86,
+          "duringExercise": true
+        },
+        {
+          "ms": 111,
+          "duringExercise": true
+        },
+        {
+          "ms": 75,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 2380,
+      "fades": 6,
+      "decoding": [
+        188.80000001192093,
+        161.09999999403954
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 134,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 5396,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 7330,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 2,
+      "version": "fundido",
+      "frames": 68,
+      "p95": 42.5,
+      "longestFrame": 272.7,
+      "shift": 0,
+      "shiftWithInput": 0.0289,
+      "longTasks": [
+        {
+          "ms": 103,
+          "duringExercise": false
+        },
+        {
+          "ms": 140,
+          "duringExercise": false
+        },
+        {
+          "ms": 568,
+          "duringExercise": false
+        },
+        {
+          "ms": 434,
+          "duringExercise": false
+        },
+        {
+          "ms": 75,
+          "duringExercise": false
+        },
+        {
+          "ms": 137,
+          "duringExercise": false
+        },
+        {
+          "ms": 217,
+          "duringExercise": false
+        },
+        {
+          "ms": 55,
+          "duringExercise": true
+        },
+        {
+          "ms": 225,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 1708,
+      "fades": 6,
+      "decoding": [
+        138.80000001192093,
+        159.20000000298023
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 258,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 4345,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 6673,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 2,
+      "version": "decodificacion",
+      "frames": 48,
+      "p95": 102.9,
+      "longestFrame": 230.2,
+      "shift": 0,
+      "shiftWithInput": 0.0145,
+      "longTasks": [
+        {
+          "ms": 57,
+          "duringExercise": false
+        },
+        {
+          "ms": 90,
+          "duringExercise": false
+        },
+        {
+          "ms": 63,
+          "duringExercise": false
+        },
+        {
+          "ms": 62,
+          "duringExercise": false
+        },
+        {
+          "ms": 876,
+          "duringExercise": false
+        },
+        {
+          "ms": 102,
+          "duringExercise": false
+        },
+        {
+          "ms": 127,
+          "duringExercise": true
+        },
+        {
+          "ms": 100,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 1256,
+      "fades": 6,
+      "decoding": [],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 502,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 4192,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 6553,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 2,
+      "version": "tamano",
+      "frames": 78,
+      "p95": 36.3,
+      "longestFrame": 224.2,
+      "shift": 0,
+      "shiftWithInput": 0.0137,
+      "longTasks": [
+        {
+          "ms": 135,
+          "duringExercise": false
+        },
+        {
+          "ms": 62,
+          "duringExercise": false
+        },
+        {
+          "ms": 915,
+          "duringExercise": false
+        },
+        {
+          "ms": 514,
+          "duringExercise": false
+        },
+        {
+          "ms": 65,
+          "duringExercise": false
+        },
+        {
+          "ms": 92,
+          "duringExercise": true
+        },
+        {
+          "ms": 57,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 2064,
+      "fades": 6,
+      "decoding": [
+        109.40000000596046,
+        109.8999999910593
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 393,
+          "bytes": 42646
+        },
+        {
+          "file": "destacados/office-2024.webp",
+          "start": 4357,
+          "bytes": 18938
+        },
+        {
+          "file": "destacados/avast-ultimate.webp",
+          "start": 6716,
+          "bytes": 19812
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 2,
+      "version": "desenfoque",
+      "frames": 4,
+      "p95": 575.8,
+      "longestFrame": 575.8,
+      "shift": 0,
+      "shiftWithInput": 0.0137,
+      "longTasks": [
+        {
+          "ms": 62,
+          "duringExercise": false
+        },
+        {
+          "ms": 1107,
+          "duringExercise": false
+        },
+        {
+          "ms": 612,
+          "duringExercise": false
+        },
+        {
+          "ms": 144,
+          "duringExercise": false
+        },
+        {
+          "ms": 198,
+          "duringExercise": false
+        },
+        {
+          "ms": 50,
+          "duringExercise": true
+        },
+        {
+          "ms": 74,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 2048,
+      "fades": 6,
+      "decoding": [
+        139.20000000298023,
+        198.30000001192093
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 337,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 6761,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 8506,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 2,
+      "version": "base",
+      "frames": 42,
+      "p95": 42.3,
+      "longestFrame": 812,
+      "shift": 0.0133,
+      "shiftWithInput": 0.0147,
+      "longTasks": [
+        {
+          "ms": 59,
+          "duringExercise": false
+        },
+        {
+          "ms": 94,
+          "duringExercise": false
+        },
+        {
+          "ms": 173,
+          "duringExercise": false
+        },
+        {
+          "ms": 715,
+          "duringExercise": false
+        },
+        {
+          "ms": 108,
+          "duringExercise": false
+        },
+        {
+          "ms": 62,
+          "duringExercise": false
+        },
+        {
+          "ms": 110,
+          "duringExercise": false
+        },
+        {
+          "ms": 91,
+          "duringExercise": false
+        },
+        {
+          "ms": 189,
+          "duringExercise": true
+        },
+        {
+          "ms": 53,
+          "duringExercise": true
+        },
+        {
+          "ms": 97,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 1844,
+      "fades": 6,
+      "decoding": [
+        137.90000000596046,
+        156.5
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 162,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 4985,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 6952,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 3,
+      "version": "decodificacion",
+      "frames": 5,
+      "p95": 715.1,
+      "longestFrame": 715.1,
+      "shift": 0,
+      "shiftWithInput": 0.0287,
+      "longTasks": [
+        {
+          "ms": 65,
+          "duringExercise": false
+        },
+        {
+          "ms": 1068,
+          "duringExercise": false
+        },
+        {
+          "ms": 68,
+          "duringExercise": false
+        },
+        {
+          "ms": 64,
+          "duringExercise": true
+        },
+        {
+          "ms": 153,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 1952,
+      "fades": 6,
+      "decoding": [],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 309,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 4756,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 6670,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 3,
+      "version": "tamano",
+      "frames": 31,
+      "p95": 139.3,
+      "longestFrame": 539.3,
+      "shift": 0,
+      "shiftWithInput": 0.027,
+      "longTasks": [
+        {
+          "ms": 54,
+          "duringExercise": false
+        },
+        {
+          "ms": 75,
+          "duringExercise": false
+        },
+        {
+          "ms": 137,
+          "duringExercise": false
+        },
+        {
+          "ms": 1408,
+          "duringExercise": false
+        },
+        {
+          "ms": 787,
+          "duringExercise": false
+        },
+        {
+          "ms": 123,
+          "duringExercise": false
+        },
+        {
+          "ms": 85,
+          "duringExercise": false
+        },
+        {
+          "ms": 127,
+          "duringExercise": false
+        },
+        {
+          "ms": 71,
+          "duringExercise": true
+        },
+        {
+          "ms": 116,
+          "duringExercise": true
+        },
+        {
+          "ms": 126,
+          "duringExercise": true
+        },
+        {
+          "ms": 56,
+          "duringExercise": true
+        },
+        {
+          "ms": 80,
+          "duringExercise": true
+        },
+        {
+          "ms": 224,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 2608,
+      "fades": 6,
+      "decoding": [
+        124.8999999910593,
+        189.1000000089407
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 528,
+          "bytes": 42646
+        },
+        {
+          "file": "destacados/office-2024.webp",
+          "start": 5918,
+          "bytes": 18938
+        },
+        {
+          "file": "destacados/avast-ultimate.webp",
+          "start": 8021,
+          "bytes": 19812
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 3,
+      "version": "desenfoque",
+      "frames": 82,
+      "p95": 18.3,
+      "longestFrame": 290.9,
+      "shift": 0,
+      "shiftWithInput": 0.0145,
+      "longTasks": [
+        {
+          "ms": 2296,
+          "duringExercise": false
+        },
+        {
+          "ms": 68,
+          "duringExercise": false
+        },
+        {
+          "ms": 183,
+          "duringExercise": false
+        },
+        {
+          "ms": 96,
+          "duringExercise": false
+        },
+        {
+          "ms": 79,
+          "duringExercise": true
+        },
+        {
+          "ms": 75,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 3192,
+      "fades": 6,
+      "decoding": [
+        195.19999998807907,
+        186.5
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 523,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 5730,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 7555,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 3,
+      "version": "base",
+      "frames": 5,
+      "p95": 866.7,
+      "longestFrame": 866.7,
+      "shift": 0,
+      "shiftWithInput": 0.0275,
+      "longTasks": [
+        {
+          "ms": 55,
+          "duringExercise": false
+        },
+        {
+          "ms": 78,
+          "duringExercise": false
+        },
+        {
+          "ms": 1492,
+          "duringExercise": false
+        },
+        {
+          "ms": 181,
+          "duringExercise": false
+        },
+        {
+          "ms": 85,
+          "duringExercise": true
+        },
+        {
+          "ms": 82,
+          "duringExercise": true
+        },
+        {
+          "ms": 62,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 2136,
+      "fades": 6,
+      "decoding": [
+        158.79999999701977,
+        157.40000000596046
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 136,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 4881,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 6909,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 3,
+      "version": "fundido",
+      "frames": 119,
+      "p95": 30.3,
+      "longestFrame": 121.2,
+      "shift": 0,
+      "shiftWithInput": 0.027,
+      "longTasks": [
+        {
+          "ms": 68,
+          "duringExercise": false
+        },
+        {
+          "ms": 94,
+          "duringExercise": false
+        },
+        {
+          "ms": 1262,
+          "duringExercise": false
+        },
+        {
+          "ms": 304,
+          "duringExercise": false
+        },
+        {
+          "ms": 102,
+          "duringExercise": false
+        },
+        {
+          "ms": 78,
+          "duringExercise": false
+        },
+        {
+          "ms": 171,
+          "duringExercise": false
+        },
+        {
+          "ms": 69,
+          "duringExercise": true
+        },
+        {
+          "ms": 69,
+          "duringExercise": true
+        },
+        {
+          "ms": 76,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 2388,
+      "fades": 6,
+      "decoding": [
+        193.1000000089407,
+        157.09999999403954
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 345,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 4809,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 6641,
+          "bytes": 38000
+        }
+      ]
+    }
+  ]
+}

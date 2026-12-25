@@ -7,6 +7,8 @@
   const summary = panel.querySelector('[role="status"]');
   const suggestions = panel.querySelector('ul');
   const listing = document.querySelector('[data-listing]');
+  const homeListing = listing?.closest('.home-catalog');
+  const header = form.closest('header');
   const cards = [...document.querySelectorAll('.listing [data-product]')];
   const clean = value => (value ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 80);
   const fold = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -37,6 +39,7 @@
     item, title: fold(item.name), terms: words([item.name, item.caption, item.slug, item.family, aliases[item.category]].join(' ')),
   }));
   const catalog = new URL(data.catalog, location.href);
+  const home = new URL(data.home ?? 'index.html', location.href);
   const storageKey = 'softinfotech-origin:' + catalog.pathname;
   const favoriteKey = 'softinfotech-favorites';
   const families = new Set(items.map(item => item.category));
@@ -68,7 +71,7 @@
     };
   }
 
-  function catalogUrl(filters, context = catalog, fallback = '') {
+  function catalogUrl(filters, context = catalog, fallback = '', hash = '') {
     const url = new URL(context.pathname, context);
     if (filters.query) url.searchParams.set('q', filters.query);
     if (filters.category && families.has(filters.category)) {
@@ -78,11 +81,12 @@
     }
     if (filters.order) url.searchParams.set('orden', filters.order);
     if (filters.favoritesOnly) url.searchParams.set('favoritos', '1');
+    url.hash = hash;
     return url;
   }
 
-  function listingUrl(changes = {}) {
-    return catalogUrl({ ...state, ...changes }, new URL(location.href), defaultFamily);
+  function listingUrl(changes = {}, hash = homeListing ? '#catalogo' : '') {
+    return catalogUrl({ ...state, ...changes }, new URL(location.href), defaultFamily, hash);
   }
 
   // Restricted Damerau distance so a transposition such as "windwos" counts as one edit.
@@ -162,7 +166,10 @@
       subtitle.textContent = item.family;
       link.append(subtitle);
       link.addEventListener('click', event => {
-        if (sameTab(event)) saveOrigin(link, catalogUrl({ ...state, query: term }), item.id);
+        if (sameTab(event)) {
+          const origin = homeListing ? listingUrl({ query: term }) : catalogUrl({ ...state, query: term });
+          saveOrigin(link, origin, item.id);
+        }
       });
       row.append(link);
       suggestions.append(row);
@@ -185,7 +192,7 @@
 
   function saveOrigin(link, origin, id) {
     const saved = {
-      from: origin.pathname + origin.search, target: new URL(link.href, location.href).pathname,
+      from: origin.pathname + origin.search + origin.hash, target: new URL(link.href, location.href).pathname,
       focus: id, scroll: scrollY,
     };
     storeOrigin(saved);
@@ -198,9 +205,11 @@
       if (!saved) return null;
       const url = new URL(saved.from, catalog);
       const categoryPath = [...families].find(key => new URL(key + '/index.html', catalog).pathname === url.pathname);
-      if (url.origin !== location.origin || (url.pathname !== catalog.pathname && !categoryPath)) return null;
+      const fromHome = url.pathname === home.pathname || url.pathname === new URL('./', home).pathname;
+      if (url.origin !== location.origin || (url.pathname !== catalog.pathname && !categoryPath && !fromHome)) return null;
       const fallback = categoryPath || '';
-      return { ...saved, from: catalogUrl(readState(url, fallback), url, fallback) };
+      return { ...saved, from: catalogUrl(readState(url, fallback), url, fallback,
+        fromHome && url.hash === '#catalogo' ? url.hash : '') };
     } catch {
       return null;
     }
@@ -218,7 +227,13 @@
     link.focus({ preventScroll: true });
     if (Number.isFinite(saved.scroll)) window.scrollTo({ top: saved.scroll, behavior: 'instant' });
     const position = link.getBoundingClientRect();
-    if (position.bottom <= form.closest('header').offsetHeight || position.top >= innerHeight) {
+    if (homeListing) {
+      const sticky = homeListing.querySelector('.filter-bar');
+      const top = Math.max(header.getBoundingClientRect().bottom, sticky.getBoundingClientRect().bottom) + 8;
+      if (position.top < top || position.top >= innerHeight) {
+        window.scrollBy({ top: position.top - top, behavior: 'instant' });
+      }
+    } else if (position.bottom <= header.offsetHeight || position.top >= innerHeight) {
       link.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     }
     if (!reduceMotion.matches) {
@@ -232,34 +247,50 @@
 
   if (listing) {
     const grid = document.querySelector('.listing .product-grid');
-    const result = listing.querySelector('[data-results]');
+    const result = (homeListing ?? listing).querySelector('[data-results]');
     const heading = document.querySelector('.listing h1');
     const controls = document.querySelector('.catalog-controls');
     const order = controls.querySelector('select');
-    const favoriteFilter = controls.querySelector('.favorites-filter');
+    const favoriteFilter = (homeListing ? header.querySelector('.header-favorites') :
+      controls.querySelector('.favorites-filter'));
     const empty = listing.querySelector('.favorites-empty');
     const reset = empty.querySelector('[data-reset-favorites]');
     const clear = listing.querySelector('[data-clear]');
+    const resetCatalog = listing.querySelector('[data-reset-catalog]');
     const entries = cards.map((card, index) => ({
-      card, index, id: card.dataset.product, name: card.querySelector('h2').textContent,
+      card, index, id: card.dataset.product, name: card.querySelector('h2, h3').textContent,
       favorite: card.querySelector('[data-favorite]'), link: card.querySelector('[data-detail]'),
       price: card.dataset.price ? Number(card.dataset.price) : null,
     }));
     const initialState = { query: '', category: '', order: '', favoritesOnly: false };
 
+    function revealActiveFilter() {
+      const selected = filters.find(filter => filter.dataset.category === state.category);
+      if (!homeListing || !selected) return;
+      const row = selected.parentElement;
+      const item = selected.getBoundingClientRect();
+      const bounds = row.getBoundingClientRect();
+      if (item.left < bounds.left) row.scrollLeft += item.left - bounds.left;
+      else if (item.right > bounds.right) row.scrollLeft += Math.min(item.right - bounds.right, item.left - bounds.left);
+    }
+
     function renderListing() {
       const { query, category, order: sorting, favoritesOnly } = state;
       const active = document.activeElement;
       input.value = query;
-      const found = matches(query.length >= 2 ? query : '', category, favoritesOnly);
+      const found = matches(query.length >= 2 ? query : '', homeListing ? '' : category, favoritesOnly);
+      const candidates = new Map(found.map(item => [item.id, item.category]));
       const ranking = new Map();
-      for (const item of found) if (!ranking.has(item.id)) ranking.set(item.id, ranking.size);
+      for (const [id, family] of candidates) {
+        if (!category || category === family) ranking.set(id, ranking.size);
+      }
       const sorted = [...entries].sort((a, b) => {
         if (sorting === 'az') return collator.compare(a.name, b.name);
         if (sorting === 'asc' || sorting === 'desc') {
           if (a.price === null || b.price === null) return Number(a.price === null) - Number(b.price === null) || a.index - b.index;
           return (sorting === 'asc' ? a.price - b.price : b.price - a.price) || collator.compare(a.name, b.name);
         }
+        if (homeListing && query.length < 2) return a.index - b.index;
         return (ranking.get(a.id) ?? Infinity) - (ranking.get(b.id) ?? Infinity) || a.index - b.index;
       });
       sorted.forEach(({ card, id, name, favorite }, index) => {
@@ -277,24 +308,36 @@
         filter.href = listingUrl({ category: family }).href;
         if (family === category) filter.setAttribute('aria-current', 'page');
         else filter.removeAttribute('aria-current');
+        const counter = filter.querySelector('[data-category-count]');
+        if (counter) {
+          const total = family ? [...candidates.values()].filter(candidate => candidate === family).length : candidates.size;
+          if (counter.textContent !== String(total)) counter.textContent = total;
+        }
       }
+      revealActiveFilter();
       order.value = sorting;
       favoriteFilter.setAttribute('aria-pressed', String(favoritesOnly));
       clear.href = listingUrl({ query: '' }).href;
       reset.href = listingUrl(initialState).href;
+      if (resetCatalog) {
+        resetCatalog.href = reset.href;
+        resetCatalog.hidden = !query && !category && !sorting && !favoritesOnly;
+      }
       listing.querySelector('.listing-actions').hidden = !query;
       empty.hidden = !favoritesOnly || ranking.size > 0;
       empty.querySelector('[data-favorites-empty]').textContent =
         favorites.size ? 'No hay favoritos para estos filtros.' : 'Todavía no tienes favoritos.';
-      result.hidden = !query && !category && !favoritesOnly;
+      result.hidden = !homeListing && !query && !category && !favoritesOnly;
       result.textContent = ranking.size + (ranking.size === 1 ? ' resultado' : ' resultados');
-      heading.textContent = favoritesOnly ? 'Favoritos' :
-        category ? filters.find(link => link.dataset.category === category).textContent : 'Catálogo';
+      if (!homeListing) {
+        heading.textContent = favoritesOnly ? 'Favoritos' :
+          category ? filters.find(link => link.dataset.category === category).textContent : 'Catálogo';
+      }
       if (query) {
         result.textContent = query.length < 2 ? 'Escribe al menos dos caracteres para buscar.' :
           ranking.size + (ranking.size === 1 ? ' resultado para «' : ' resultados para «') + query + '»';
         if (query.length >= 2 && !ranking.size && !favoritesOnly) {
-          heading.textContent = 'No encontramos resultados';
+          if (!homeListing) heading.textContent = 'No encontramos resultados';
           result.textContent = 'Prueba otro término para «' + query + '» o cambia de categoría.';
         }
       }
@@ -305,7 +348,7 @@
       state = readState();
       renderListing();
       filterAnimation?.cancel();
-      if (animate && !reduceMotion.matches) {
+      if (animate && !homeListing && !reduceMotion.matches) {
         filterAnimation = grid.animate(
           [{ opacity: .75, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
           { duration: 250, easing: 'cubic-bezier(.2,.75,.25,1)' }
@@ -313,13 +356,26 @@
       }
     }
 
+    function syncHeader() {
+      document.documentElement.style.setProperty('--home-header-height', header.offsetHeight + 'px');
+    }
+
+    function showCatalog(focus) {
+      if (!homeListing) return;
+      if (focus) homeListing.focus({ preventScroll: true });
+      syncHeader();
+      homeListing.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+
     controls.hidden = false;
+    favoriteFilter.hidden = false;
     for (const { card, id, favorite, link } of entries) {
       favorite.hidden = false;
       link.addEventListener('click', event => {
         if (!sameTab(event)) return;
-        const saved = saveOrigin(link, listingUrl(), id);
-        history.replaceState({ ...history.state, [storageKey]: saved }, '');
+        const origin = listingUrl();
+        const saved = saveOrigin(link, origin, id);
+        history.replaceState({ ...history.state, [storageKey]: saved }, '', origin);
       });
       favorite.addEventListener('click', () => {
         if (favorites.has(id)) favorites.delete(id);
@@ -332,13 +388,16 @@
         }
       });
     }
-    for (const link of [...filters, clear, reset]) {
+    for (const link of [...filters, clear, reset, ...(resetCatalog ? [resetCatalog] : [])]) {
       link.addEventListener('click', event => {
         if (!sameTab(event)) return;
         event.preventDefault();
         changeListing(new URL(link.href), event.detail > 0 && filters.includes(link));
-        if (link === reset) favoriteFilter.focus();
-        else if (link === clear) filters.find(filter => filter.dataset.category === state.category)?.focus();
+        if (link === reset) favoriteFilter.focus({ preventScroll: true });
+        else if (link === clear || link === resetCatalog) {
+          filters.find(filter => filter.dataset.category === state.category)?.focus({ preventScroll: true });
+        }
+        showCatalog();
       });
     }
     listing.querySelector('[data-edit]').addEventListener('click', () => {
@@ -348,11 +407,15 @@
       input.select();
     });
     order.addEventListener('change', () => changeListing(listingUrl({ order: order.value })));
-    favoriteFilter.addEventListener('click', () => changeListing(listingUrl({ favoritesOnly: !state.favoritesOnly })));
+    favoriteFilter.addEventListener('click', () => {
+      changeListing(listingUrl({ favoritesOnly: !state.favoritesOnly }));
+      showCatalog(true);
+    });
     form.addEventListener('submit', event => {
       event.preventDefault();
       changeListing(listingUrl({ query: clean(input.value) }));
       panel.hidden = true;
+      showCatalog(true);
     });
     window.addEventListener('storage', event => {
       if (event.key === favoriteKey || event.key === null) {
@@ -378,6 +441,41 @@
       restore(event);
     });
     renderListing();
+    if (homeListing) {
+      const images = homeListing.querySelectorAll('[data-catalog-src]');
+      const compact = matchMedia('(max-width: 820px)');
+      const loadImage = image => {
+        image.src = (compact.matches && image.dataset.compactSrc) || image.dataset.catalogSrc;
+      };
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          for (const { target, isIntersecting } of entries) {
+            if (isIntersecting) {
+              observer.unobserve(target);
+              loadImage(target);
+            }
+          }
+        }, { rootMargin: '144px 0px' });
+        for (const image of images) observer.observe(image);
+      } else {
+        for (const image of images) loadImage(image);
+      }
+      syncHeader();
+      if ('ResizeObserver' in window) new ResizeObserver(syncHeader).observe(header);
+      for (const link of document.querySelectorAll('[data-catalog-nav], [data-home-top]')) {
+        link.addEventListener('click', event => {
+          if (!sameTab(event)) return;
+          event.preventDefault();
+          const top = link.hasAttribute('data-home-top');
+          changeListing(listingUrl({}, top ? '' : '#catalogo'));
+          if (top) {
+            const menu = header.querySelector('.menu-toggle');
+            if (menu.getClientRects().length) menu.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          } else showCatalog(true);
+        });
+      }
+    }
   } else {
     form.addEventListener('submit', event => {
       event.preventDefault();
@@ -389,9 +487,9 @@
   const saved = back && loadOrigin(history.state?.[storageKey]);
   if (saved?.target === location.pathname) {
     back.href = saved.from.href;
-    if (saved.from.pathname === catalog.pathname || saved.from.search) back.textContent = '← Volver a resultados';
+    if (saved.from.pathname === catalog.pathname || saved.from.search || saved.from.hash) back.textContent = '← Volver a resultados';
     if (saved.from.search) input.value = saved.from.searchParams.get('q') ?? '';
-    const snapshot = { ...saved, from: saved.from.pathname + saved.from.search };
+    const snapshot = { ...saved, from: saved.from.pathname + saved.from.search + saved.from.hash };
     history.replaceState({ ...history.state, [storageKey]: snapshot }, '');
     back.addEventListener('click', event => {
       if (sameTab(event)) storeOrigin(snapshot);

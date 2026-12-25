@@ -1,0 +1,1373 @@
+{
+  "browser": "159.0.4402.78",
+  "summary": [
+    {
+      "width": 390,
+      "version": "base",
+      "p95": 103.1,
+      "max": 327.2,
+      "tasks": 6,
+      "parallax": false
+    },
+    {
+      "width": 390,
+      "version": "optimizada",
+      "p95": 18.4,
+      "max": 381.8,
+      "tasks": 4,
+      "parallax": false
+    },
+    {
+      "width": 390,
+      "version": "integrada",
+      "p95": 248.5,
+      "max": 666.8,
+      "tasks": 14,
+      "parallax": false
+    },
+    {
+      "width": 1440,
+      "version": "base",
+      "p95": 6.3,
+      "max": 24.2,
+      "tasks": 0,
+      "parallax": true
+    },
+    {
+      "width": 1440,
+      "version": "optimizada",
+      "p95": 6.3,
+      "max": 24.2,
+      "tasks": 0,
+      "parallax": true
+    },
+    {
+      "width": 1440,
+      "version": "integrada",
+      "p95": 6.2,
+      "max": 24.3,
+      "tasks": 0,
+      "parallax": true
+    }
+  ],
+  "result": [
+    {
+      "width": 390,
+      "run": 1,
+      "version": "base",
+      "frames": 47,
+      "p95": 139.4,
+      "longestFrame": 193.8,
+      "shift": 0,
+      "shiftWithInput": 0.0145,
+      "longTasks": [
+        {
+          "ms": 284,
+          "duringExercise": false
+        },
+        {
+          "ms": 54,
+          "duringExercise": false
+        },
+        {
+          "ms": 92,
+          "duringExercise": false
+        },
+        {
+          "ms": 117,
+          "duringExercise": false
+        },
+        {
+          "ms": 110,
+          "duringExercise": true
+        },
+        {
+          "ms": 110,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 1988,
+      "fades": 6,
+      "decoding": [
+        186.79999999701977,
+        149.5
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 301,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 4586,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 6299,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 1,
+      "version": "optimizada",
+      "frames": 122,
+      "p95": 12.2,
+      "longestFrame": 224.2,
+      "shift": 0,
+      "shiftWithInput": 0.0145,
+      "longTasks": [
+        {
+          "ms": 332,
+          "duringExercise": false
+        },
+        {
+          "ms": 81,
+          "duringExercise": false
+        }
+      ],
+      "fcp": 1936,
+      "fades": 2,
+      "decoding": [
+        124,
+        127.09999999403954
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "destacados/windows-11-enterprise.webp",
+          "start": 505,
+          "bytes": 23158
+        },
+        {
+          "file": "destacados/office-2024.webp",
+          "start": 4253,
+          "bytes": 18938
+        },
+        {
+          "file": "destacados/avast-ultimate.webp",
+          "start": 5945,
+          "bytes": 19812
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 1,
+      "version": "integrada",
+      "frames": 39,
+      "p95": 109.1,
+      "longestFrame": 278.7,
+      "shift": 0,
+      "shiftWithInput": 0.0338,
+      "longTasks": [
+        {
+          "ms": 63,
+          "duringExercise": false
+        },
+        {
+          "ms": 91,
+          "duringExercise": false
+        },
+        {
+          "ms": 103,
+          "duringExercise": false
+        },
+        {
+          "ms": 277,
+          "duringExercise": false
+        },
+        {
+          "ms": 465,
+          "duringExercise": false
+        },
+        {
+          "ms": 70,
+          "duringExercise": false
+        },
+        {
+          "ms": 83,
+          "duringExercise": true
+        },
+        {
+          "ms": 79,
+          "duringExercise": true
+        },
+        {
+          "ms": 57,
+          "duringExercise": true
+        },
+        {
+          "ms": 74,
+          "duringExercise": true
+        },
+        {
+          "ms": 61,
+          "duringExercise": true
+        },
+        {
+          "ms": 159,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 1776,
+      "fades": 2,
+      "decoding": [
+        116.79999999701977,
+        114.70000000298023
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "destacados/windows-11-pro.webp",
+          "start": 182,
+          "bytes": 33106
+        },
+        {
+          "file": "windows-11-pro.webp",
+          "start": 2503,
+          "bytes": 63816
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 2504,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 2506,
+          "bytes": 38000
+        },
+        {
+          "file": "turnitin.webp",
+          "start": 2508,
+          "bytes": 25908
+        },
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 2510,
+          "bytes": 42646
+        },
+        {
+          "file": "windows-10-ltsc.webp",
+          "start": 2512,
+          "bytes": 37856
+        },
+        {
+          "file": "windows-11-home.webp",
+          "start": 2517,
+          "bytes": 46024
+        },
+        {
+          "file": "windows-10-home.webp",
+          "start": 2521,
+          "bytes": 48522
+        },
+        {
+          "file": "windows-10-pro.webp",
+          "start": 2523,
+          "bytes": 35504
+        },
+        {
+          "file": "project-2019.webp",
+          "start": 2527,
+          "bytes": 40928
+        },
+        {
+          "file": "destacados/office-2024.webp",
+          "start": 5066,
+          "bytes": 18938
+        },
+        {
+          "file": "project-2021.webp",
+          "start": 5321,
+          "bytes": 38870
+        },
+        {
+          "file": "visio-2019.webp",
+          "start": 5324,
+          "bytes": 41774
+        },
+        {
+          "file": "destacados/avast-ultimate.webp",
+          "start": 7133,
+          "bytes": 19812
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 2,
+      "version": "optimizada",
+      "frames": 75,
+      "p95": 18.4,
+      "longestFrame": 363.6,
+      "shift": 0,
+      "shiftWithInput": 0.0145,
+      "longTasks": [
+        {
+          "ms": 56,
+          "duringExercise": false
+        },
+        {
+          "ms": 171,
+          "duringExercise": false
+        },
+        {
+          "ms": 66,
+          "duringExercise": false
+        },
+        {
+          "ms": 90,
+          "duringExercise": false
+        },
+        {
+          "ms": 79,
+          "duringExercise": false
+        }
+      ],
+      "fcp": 1892,
+      "fades": 2,
+      "decoding": [
+        115.6000000089407,
+        121.09999999403954
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "destacados/windows-11-enterprise.webp",
+          "start": 278,
+          "bytes": 23158
+        },
+        {
+          "file": "destacados/office-2024.webp",
+          "start": 4348,
+          "bytes": 18938
+        },
+        {
+          "file": "destacados/avast-ultimate.webp",
+          "start": 6055,
+          "bytes": 19812
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 2,
+      "version": "integrada",
+      "frames": 3,
+      "p95": 666.8,
+      "longestFrame": 666.8,
+      "shift": 0,
+      "shiftWithInput": 0.0338,
+      "longTasks": [
+        {
+          "ms": 65,
+          "duringExercise": false
+        },
+        {
+          "ms": 765,
+          "duringExercise": false
+        },
+        {
+          "ms": 486,
+          "duringExercise": false
+        },
+        {
+          "ms": 74,
+          "duringExercise": false
+        },
+        {
+          "ms": 107,
+          "duringExercise": true
+        },
+        {
+          "ms": 66,
+          "duringExercise": true
+        },
+        {
+          "ms": 78,
+          "duringExercise": true
+        },
+        {
+          "ms": 97,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 2672,
+      "fades": 2,
+      "decoding": [
+        128.59999999403954,
+        119.1000000089407
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "destacados/windows-11-pro.webp",
+          "start": 299,
+          "bytes": 33106
+        },
+        {
+          "file": "windows-11-pro.webp",
+          "start": 2654,
+          "bytes": 63816
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 2655,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 2656,
+          "bytes": 38000
+        },
+        {
+          "file": "turnitin.webp",
+          "start": 2658,
+          "bytes": 25908
+        },
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 2659,
+          "bytes": 42646
+        },
+        {
+          "file": "windows-10-ltsc.webp",
+          "start": 2660,
+          "bytes": 37856
+        },
+        {
+          "file": "windows-11-home.webp",
+          "start": 2661,
+          "bytes": 46024
+        },
+        {
+          "file": "windows-10-home.webp",
+          "start": 2662,
+          "bytes": 48522
+        },
+        {
+          "file": "windows-10-pro.webp",
+          "start": 2663,
+          "bytes": 35504
+        },
+        {
+          "file": "project-2019.webp",
+          "start": 2663,
+          "bytes": 40928
+        },
+        {
+          "file": "destacados/office-2024.webp",
+          "start": 7434,
+          "bytes": 18938
+        },
+        {
+          "file": "project-2021.webp",
+          "start": 7642,
+          "bytes": 38870
+        },
+        {
+          "file": "visio-2019.webp",
+          "start": 7643,
+          "bytes": 41774
+        },
+        {
+          "file": "destacados/avast-ultimate.webp",
+          "start": 9491,
+          "bytes": 19812
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 2,
+      "version": "base",
+      "frames": 42,
+      "p95": 103.1,
+      "longestFrame": 321.3,
+      "shift": 0,
+      "shiftWithInput": 0.0136,
+      "longTasks": [
+        {
+          "ms": 88,
+          "duringExercise": false
+        },
+        {
+          "ms": 94,
+          "duringExercise": false
+        },
+        {
+          "ms": 57,
+          "duringExercise": true
+        },
+        {
+          "ms": 69,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 2048,
+      "fades": 6,
+      "decoding": [
+        152.29999999701977,
+        161.79999999701977
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 420,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 4509,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 6121,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 3,
+      "version": "integrada",
+      "frames": 29,
+      "p95": 248.5,
+      "longestFrame": 327.2,
+      "shift": 0,
+      "shiftWithInput": 0.0157,
+      "longTasks": [
+        {
+          "ms": 551,
+          "duringExercise": false
+        },
+        {
+          "ms": 527,
+          "duringExercise": false
+        },
+        {
+          "ms": 66,
+          "duringExercise": false
+        },
+        {
+          "ms": 72,
+          "duringExercise": false
+        },
+        {
+          "ms": 88,
+          "duringExercise": true
+        },
+        {
+          "ms": 72,
+          "duringExercise": true
+        },
+        {
+          "ms": 59,
+          "duringExercise": true
+        },
+        {
+          "ms": 53,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 2660,
+      "fades": 2,
+      "decoding": [
+        125.1000000089407,
+        132.80000001192093
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "destacados/windows-11-pro.webp",
+          "start": 154,
+          "bytes": 33106
+        },
+        {
+          "file": "windows-11-pro.webp",
+          "start": 2644,
+          "bytes": 63816
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 2646,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 2647,
+          "bytes": 38000
+        },
+        {
+          "file": "turnitin.webp",
+          "start": 2650,
+          "bytes": 25908
+        },
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 2651,
+          "bytes": 42646
+        },
+        {
+          "file": "windows-10-ltsc.webp",
+          "start": 2653,
+          "bytes": 37856
+        },
+        {
+          "file": "windows-11-home.webp",
+          "start": 2655,
+          "bytes": 46024
+        },
+        {
+          "file": "windows-10-home.webp",
+          "start": 2656,
+          "bytes": 48522
+        },
+        {
+          "file": "windows-10-pro.webp",
+          "start": 2660,
+          "bytes": 35504
+        },
+        {
+          "file": "project-2019.webp",
+          "start": 2662,
+          "bytes": 40928
+        },
+        {
+          "file": "destacados/office-2024.webp",
+          "start": 6804,
+          "bytes": 18938
+        },
+        {
+          "file": "project-2021.webp",
+          "start": 7095,
+          "bytes": 38870
+        },
+        {
+          "file": "visio-2019.webp",
+          "start": 7101,
+          "bytes": 41774
+        },
+        {
+          "file": "destacados/avast-ultimate.webp",
+          "start": 8662,
+          "bytes": 19812
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 3,
+      "version": "base",
+      "frames": 46,
+      "p95": 66.7,
+      "longestFrame": 327.2,
+      "shift": 0,
+      "shiftWithInput": 0.0145,
+      "longTasks": [
+        {
+          "ms": 431,
+          "duringExercise": false
+        },
+        {
+          "ms": 53,
+          "duringExercise": true
+        },
+        {
+          "ms": 55,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 2296,
+      "fades": 6,
+      "decoding": [
+        143.29999999701977,
+        147.5
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 354,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 4843,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 6533,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "run": 3,
+      "version": "optimizada",
+      "frames": 16,
+      "p95": 381.8,
+      "longestFrame": 381.8,
+      "shift": 0,
+      "shiftWithInput": 0.0278,
+      "longTasks": [
+        {
+          "ms": 349,
+          "duringExercise": false
+        },
+        {
+          "ms": 64,
+          "duringExercise": false
+        },
+        {
+          "ms": 69,
+          "duringExercise": true
+        },
+        {
+          "ms": 63,
+          "duringExercise": true
+        },
+        {
+          "ms": 60,
+          "duringExercise": true
+        },
+        {
+          "ms": 57,
+          "duringExercise": true
+        }
+      ],
+      "fcp": 2120,
+      "fades": 2,
+      "decoding": [
+        151.70000000298023,
+        115.20000000298023
+      ],
+      "parallax": false,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "destacados/windows-11-enterprise.webp",
+          "start": 319,
+          "bytes": 23158
+        },
+        {
+          "file": "destacados/office-2024.webp",
+          "start": 5239,
+          "bytes": 18938
+        },
+        {
+          "file": "destacados/avast-ultimate.webp",
+          "start": 7093,
+          "bytes": 19812
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "run": 1,
+      "version": "base",
+      "frames": 187,
+      "p95": 6.2,
+      "longestFrame": 24.2,
+      "shift": 0.0002,
+      "shiftWithInput": 0.0013,
+      "longTasks": [
+        {
+          "ms": 92,
+          "duringExercise": false
+        }
+      ],
+      "fcp": 528,
+      "fades": 6,
+      "decoding": [
+        132.90000000596046,
+        179.19999998807907
+      ],
+      "parallax": true,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 72,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 1865,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 3373,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "run": 1,
+      "version": "optimizada",
+      "frames": 187,
+      "p95": 6.3,
+      "longestFrame": 12.1,
+      "shift": 0.0002,
+      "shiftWithInput": 0.0013,
+      "longTasks": [
+        {
+          "ms": 91,
+          "duringExercise": false
+        }
+      ],
+      "fcp": 532,
+      "fades": 6,
+      "decoding": [
+        147.20000000298023,
+        135.79999999701977
+      ],
+      "parallax": true,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 87,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 1879,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 3385,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "run": 1,
+      "version": "integrada",
+      "frames": 189,
+      "p95": 6.2,
+      "longestFrame": 12,
+      "shift": 0.0024,
+      "shiftWithInput": 0.0023,
+      "longTasks": [],
+      "fcp": 632,
+      "fades": 6,
+      "decoding": [
+        0.7000000029802322,
+        1.7999999970197678
+      ],
+      "parallax": true,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-pro.webp",
+          "start": 86,
+          "bytes": 63816
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 606,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 606,
+          "bytes": 38000
+        },
+        {
+          "file": "turnitin.webp",
+          "start": 606,
+          "bytes": 25908
+        },
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 606,
+          "bytes": 42646
+        },
+        {
+          "file": "windows-10-ltsc.webp",
+          "start": 606,
+          "bytes": 37856
+        },
+        {
+          "file": "windows-11-home.webp",
+          "start": 607,
+          "bytes": 46024
+        },
+        {
+          "file": "windows-10-home.webp",
+          "start": 607,
+          "bytes": 48522
+        },
+        {
+          "file": "windows-10-pro.webp",
+          "start": 607,
+          "bytes": 35504
+        },
+        {
+          "file": "project-2019.webp",
+          "start": 607,
+          "bytes": 40928
+        },
+        {
+          "file": "project-2021.webp",
+          "start": 607,
+          "bytes": 38870
+        },
+        {
+          "file": "visio-2019.webp",
+          "start": 607,
+          "bytes": 41774
+        },
+        {
+          "file": "visio-2021.webp",
+          "start": 607,
+          "bytes": 44794
+        },
+        {
+          "file": "office-2021.webp",
+          "start": 608,
+          "bytes": 29942
+        },
+        {
+          "file": "office-2019.webp",
+          "start": 608,
+          "bytes": 59284
+        },
+        {
+          "file": "office-2016.webp",
+          "start": 608,
+          "bytes": 44526
+        },
+        {
+          "file": "office-2013.webp",
+          "start": 3267,
+          "bytes": 37106
+        },
+        {
+          "file": "ccleaner-pro.webp",
+          "start": 3267,
+          "bytes": 44706
+        },
+        {
+          "file": "avast-secureline.webp",
+          "start": 3268,
+          "bytes": 38568
+        },
+        {
+          "file": "drillbit.webp",
+          "start": 3268,
+          "bytes": 53982
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "run": 2,
+      "version": "optimizada",
+      "frames": 185,
+      "p95": 6.3,
+      "longestFrame": 24.2,
+      "shift": 0.0002,
+      "shiftWithInput": 0.0013,
+      "longTasks": [],
+      "fcp": 560,
+      "fades": 6,
+      "decoding": [
+        154.6000000089407,
+        150.79999999701977
+      ],
+      "parallax": true,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 93,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 1926,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 3431,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "run": 2,
+      "version": "integrada",
+      "frames": 188,
+      "p95": 6.2,
+      "longestFrame": 12.2,
+      "shift": 0.0024,
+      "shiftWithInput": 0.0023,
+      "longTasks": [],
+      "fcp": 716,
+      "fades": 6,
+      "decoding": [
+        1.699999988079071,
+        1.5
+      ],
+      "parallax": true,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-pro.webp",
+          "start": 80,
+          "bytes": 63816
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 684,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 684,
+          "bytes": 38000
+        },
+        {
+          "file": "turnitin.webp",
+          "start": 684,
+          "bytes": 25908
+        },
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 684,
+          "bytes": 42646
+        },
+        {
+          "file": "windows-10-ltsc.webp",
+          "start": 684,
+          "bytes": 37856
+        },
+        {
+          "file": "windows-11-home.webp",
+          "start": 684,
+          "bytes": 46024
+        },
+        {
+          "file": "windows-10-pro.webp",
+          "start": 684,
+          "bytes": 35504
+        },
+        {
+          "file": "project-2019.webp",
+          "start": 684,
+          "bytes": 40928
+        },
+        {
+          "file": "windows-10-home.webp",
+          "start": 684,
+          "bytes": 48522
+        },
+        {
+          "file": "project-2021.webp",
+          "start": 684,
+          "bytes": 38870
+        },
+        {
+          "file": "visio-2019.webp",
+          "start": 685,
+          "bytes": 41774
+        },
+        {
+          "file": "visio-2021.webp",
+          "start": 685,
+          "bytes": 44794
+        },
+        {
+          "file": "office-2021.webp",
+          "start": 685,
+          "bytes": 29942
+        },
+        {
+          "file": "office-2016.webp",
+          "start": 685,
+          "bytes": 44526
+        },
+        {
+          "file": "office-2019.webp",
+          "start": 685,
+          "bytes": 59284
+        },
+        {
+          "file": "office-2013.webp",
+          "start": 3250,
+          "bytes": 37106
+        },
+        {
+          "file": "ccleaner-pro.webp",
+          "start": 3250,
+          "bytes": 44706
+        },
+        {
+          "file": "avast-secureline.webp",
+          "start": 3250,
+          "bytes": 38568
+        },
+        {
+          "file": "drillbit.webp",
+          "start": 3250,
+          "bytes": 53982
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "run": 2,
+      "version": "base",
+      "frames": 187,
+      "p95": 6.3,
+      "longestFrame": 12.1,
+      "shift": 0.0002,
+      "shiftWithInput": 0.0013,
+      "longTasks": [],
+      "fcp": 536,
+      "fades": 6,
+      "decoding": [
+        144.3999999910593,
+        150.5
+      ],
+      "parallax": true,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 82,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 1871,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 3378,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "run": 3,
+      "version": "integrada",
+      "frames": 186,
+      "p95": 6.3,
+      "longestFrame": 24.3,
+      "shift": 0.0024,
+      "shiftWithInput": 0.0023,
+      "longTasks": [],
+      "fcp": 740,
+      "fades": 6,
+      "decoding": [
+        0.5,
+        1.7999999970197678
+      ],
+      "parallax": true,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-pro.webp",
+          "start": 83,
+          "bytes": 63816
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 705,
+          "bytes": 33880
+        },
+        {
+          "file": "turnitin.webp",
+          "start": 705,
+          "bytes": 25908
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 705,
+          "bytes": 38000
+        },
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 705,
+          "bytes": 42646
+        },
+        {
+          "file": "windows-10-ltsc.webp",
+          "start": 705,
+          "bytes": 37856
+        },
+        {
+          "file": "windows-11-home.webp",
+          "start": 705,
+          "bytes": 46024
+        },
+        {
+          "file": "windows-10-home.webp",
+          "start": 706,
+          "bytes": 48522
+        },
+        {
+          "file": "windows-10-pro.webp",
+          "start": 706,
+          "bytes": 35504
+        },
+        {
+          "file": "project-2019.webp",
+          "start": 706,
+          "bytes": 40928
+        },
+        {
+          "file": "project-2021.webp",
+          "start": 706,
+          "bytes": 38870
+        },
+        {
+          "file": "visio-2019.webp",
+          "start": 706,
+          "bytes": 41774
+        },
+        {
+          "file": "visio-2021.webp",
+          "start": 706,
+          "bytes": 44794
+        },
+        {
+          "file": "office-2021.webp",
+          "start": 706,
+          "bytes": 29942
+        },
+        {
+          "file": "office-2016.webp",
+          "start": 707,
+          "bytes": 44526
+        },
+        {
+          "file": "office-2019.webp",
+          "start": 707,
+          "bytes": 59284
+        },
+        {
+          "file": "office-2013.webp",
+          "start": 3322,
+          "bytes": 37106
+        },
+        {
+          "file": "ccleaner-pro.webp",
+          "start": 3322,
+          "bytes": 44706
+        },
+        {
+          "file": "avast-secureline.webp",
+          "start": 3322,
+          "bytes": 38568
+        },
+        {
+          "file": "drillbit.webp",
+          "start": 3322,
+          "bytes": 53982
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "run": 3,
+      "version": "base",
+      "frames": 187,
+      "p95": 6.3,
+      "longestFrame": 12.2,
+      "shift": 0.0002,
+      "shiftWithInput": 0.0013,
+      "longTasks": [],
+      "fcp": 592,
+      "fades": 6,
+      "decoding": [
+        135.40000000596046,
+        172
+      ],
+      "parallax": true,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 92,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 1864,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 3384,
+          "bytes": 38000
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "run": 3,
+      "version": "optimizada",
+      "frames": 187,
+      "p95": 6.3,
+      "longestFrame": 18.3,
+      "shift": 0.0002,
+      "shiftWithInput": 0.0013,
+      "longTasks": [],
+      "fcp": 548,
+      "fades": 6,
+      "decoding": [
+        143.29999999701977,
+        177.3999999910593
+      ],
+      "parallax": true,
+      "activeCardAnimations": 0,
+      "heroImages": [
+        {
+          "file": "windows-11-enterprise.webp",
+          "start": 80,
+          "bytes": 42646
+        },
+        {
+          "file": "office-2024.webp",
+          "start": 1881,
+          "bytes": 33880
+        },
+        {
+          "file": "avast-ultimate.webp",
+          "start": 3392,
+          "bytes": 38000
+        }
+      ]
+    }
+  ]
+}
